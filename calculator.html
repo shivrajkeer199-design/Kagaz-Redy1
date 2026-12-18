@@ -1,0 +1,320 @@
+<!DOCTYPE html>
+<html lang="hi">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>फ़ीस व फोटोकॉपी कैलकुलेटर — कागज़ रेडी (SHIVRAJ)</title>
+  <link rel="icon" type="image/png" href="images/logo.png" />
+  <link rel="stylesheet" href="style.css" />
+</head>
+<body>
+  <header class="app-header">
+    <div class="header-top">
+      <a href="index.html" class="brand">
+        <img src="images/logo.png" alt="Kagaz Ready Logo" class="brand-logo-img" />
+        <div class="brand-text-wrap">
+          <h1><span id="brand-title-text">कागज़ रेडी</span> <span id="creator-chip" class="creator-chip">निर्माता: SHIVRAJ</span></h1>
+          <p id="app-subtitle">ई-मित्र जाने से पहले अपने सभी कागज़ जाँचें</p>
+        </div>
+      </a>
+      <div class="lang-switch" role="group" aria-label="Language Switcher">
+        <button type="button" id="btn-hi" class="lang-btn active" onclick="changeLang('hi')">हिंदी</button>
+        <button type="button" id="btn-en" class="lang-btn" onclick="changeLang('en')">English</button>
+      </div>
+    </div>
+    <div class="nav-strip-wrap">
+      <nav class="main-nav" aria-label="Main Navigation">
+        <a href="index.html" class="nav-link " id="nav-home">होम</a>
+        <a href="scanner.html" class="nav-link " id="nav-scanner">AI स्कैनर</a>
+        <a href="form-guide.html" class="nav-link " id="nav-form-guide">फॉर्म गाइड</a>
+        <a href="wizard.html" class="nav-link " id="nav-wizard">काम फाइंडर</a>
+        <a href="calculator.html" class="nav-link active" id="nav-calc">फ़ीस कैलकुलेटर</a>
+        <a href="centers.html" class="nav-link " id="nav-centers">ई-मित्र व QR</a>
+        <a href="guide.html" class="nav-link " id="nav-guide">ज़रूरी नियम</a>
+      </nav>
+    </div>
+  </header>
+
+  <main class="page-container">
+    <div class="checklist-topbar">
+      <a href="index.html" id="back-btn" class="back-home-link">← सभी सेवाएँ (होम)</a>
+    </div>
+
+    <section class="hero-card">
+      <div class="hero-text">
+        <h2 id="calc-heading">🧮 स्मार्ट फोटोकॉपी एवं ई-मित्र खर्च कैलकुलेटर</h2>
+        <p id="calc-sub">यदि आप एक साथ 2 या 3 सरकारी काम करवाना चाहते हैं, तो उन्हें चुनें — वेबसाइट स्वतः गिनकर बताएगी कि किस दस्तावेज़ की कुल कितनी फोटोकॉपी लगेंगी।</p>
+      </div>
+    </section>
+
+    <div class="calc-layout">
+      <div class="calc-panel">
+        <h3 id="calc-left-title" style="margin-bottom:12px;">1. सेवाएँ चुनें (एक से अधिक चुन सकते हैं):</h3>
+        <div id="calc-services-list"></div>
+      </div>
+
+      <div class="calc-panel">
+        <h3 id="calc-right-title" style="margin-bottom:12px;">2. कुल दस्तावेज़ और अनुमानित खर्च:</h3>
+        <div id="calc-result-area"></div>
+      </div>
+    </div>
+
+    <section class="pass-generator-card" style="margin-top:24px;">
+      <h3 id="add-srv-title">➕ नई सरकारी सेवा जोड़ें (कस्टम एडमिन पैनल)</h3>
+      <p id="add-srv-sub">आप यहाँ कोई भी नई सरकारी योजना या प्रमाण पत्र जोड़ सकते हैं — यह तुरंत होम पेज और कैलकुलेटर में दिखने लगेगा:</p>
+      <div class="pass-inputs-row" style="margin-bottom:10px;">
+        <input type="text" id="new-srv-hi" class="pass-input" placeholder="सेवा का हिंदी नाम (जैसे: श्रमिक कार्ड)" />
+        <input type="text" id="new-srv-en" class="pass-input" placeholder="English Name (e.g., Shramik Card)" />
+        <input type="number" id="new-srv-fee" class="pass-input" placeholder="फ़ीस ₹ (जैसे: 80)" />
+      </div>
+      <div class="pass-inputs-row">
+        <input type="text" id="new-srv-docs" class="pass-input" style="grid-column: span 2;" placeholder="ज़रूरी दस्तावेज़ कॉमा लगाकर लिखें (जैसे: आधार कार्ड, जन आधार कार्ड, बैंक पासबुक, 2 फोटो)" />
+        <button type="button" id="add-srv-btn" class="btn-download-pass" onclick="addNewCustomService()">✅ नई सेवा सहेजें</button>
+      </div>
+    </section>
+  </main>
+  <footer class="app-footer">
+    <div class="footer-inner">
+      <span id="footer-text">कागज़ रेडी प्रो — आम नागरिकों और विद्यार्थियों की सहायता हेतु डिजिटल पहल</span>
+      <span id="footer-credit" class="footer-credit-badge">डिज़ाइन एवं निर्माण: SHIVRAJ</span>
+    </div>
+  </footer>
+
+  <script src="data.js"></script>
+  <script src="voice.js"></script>
+  <script>
+    let selectedServices = new Set(["mool-niwas", "jati-praman"]);
+    let lastMergedList = [];
+    let lastTotalFee = 0;
+
+    document.addEventListener("DOMContentLoaded", renderCalculator);
+
+    function changeLang(lang) {
+      saveLanguagePref(lang);
+      renderCalculator();
+    }
+
+    function toggleCalcService(id) {
+      if (selectedServices.has(id)) selectedServices.delete(id);
+      else selectedServices.add(id);
+      renderCalculator();
+    }
+
+    function deleteCustomService(event, id) {
+      event.stopPropagation();
+      try {
+        const raw = localStorage.getItem("kagaz_custom_services");
+        const list = raw ? JSON.parse(raw) : [];
+        const updated = list.filter((s) => s.id !== id);
+        localStorage.setItem("kagaz_custom_services", JSON.stringify(updated));
+      } catch (e) {}
+      const idx = SERVICES_DATA.findIndex((s) => s.id === id);
+      if (idx !== -1) SERVICES_DATA.splice(idx, 1);
+      selectedServices.delete(id);
+      renderCalculator();
+    }
+
+    function addNewCustomService() {
+      const hiName = document.getElementById("new-srv-hi").value.trim();
+      const enName = (document.getElementById("new-srv-en").value || hiName).trim();
+      const feeVal = parseInt(document.getElementById("new-srv-fee").value || "60", 10);
+      const docsRaw = document.getElementById("new-srv-docs").value.trim();
+
+      if (!hiName || !docsRaw) {
+        alert(currentLang === "hi" ? "कृपया सेवा का नाम और दस्तावेज़ लिखें।" : "Please enter service name and documents.");
+        return;
+      }
+
+      const docItems = docsRaw.split(",").map((item, i) => ({
+        docKey: "custom_" + i + "_" + item.trim().slice(0, 10),
+        copies: 1,
+        photoUrl: "images/income-form-demo.png",
+        tagType: "copy",
+        hi: {
+          name: item.trim(),
+          note: "आवेदन के साथ संलग्न करें",
+          tag: "1 फोटोकॉपी",
+          speech: `दस्तावेज़ नंबर ${i + 1}: ${item.trim()}।`
+        },
+        en: {
+          name: item.trim(),
+          note: "Attach with application form",
+          tag: "1 Photocopy",
+          speech: `Document number ${i + 1}: ${item.trim()}.`
+        }
+      }));
+
+      const newObj = {
+        id: "custom-" + Date.now(),
+        category: "scheme",
+        avgFee: feeVal,
+        avgDays: 7,
+        thumb: "images/income-form-demo.png",
+        keywords: `${hiName} ${enName} custom`,
+        hi: {
+          title: hiName,
+          desc: "कस्टम जोड़ी गई सरकारी सेवा",
+          fee: `अनुमानित खर्च: ~₹${feeVal}`,
+          time: "अनुमानित समय: ~7 - 15 दिन",
+          speechIntro: `${hiName} बनवाने के लिए ये दस्तावेज़ साथ ले जाएं।`
+        },
+        en: {
+          title: enName,
+          desc: "Custom added government service",
+          fee: `Approx Fee: ~₹${feeVal}`,
+          time: "Est. Time: ~7 - 15 days",
+          speechIntro: `To apply for ${enName}, carry these documents.`
+        },
+        docs: docItems
+      };
+
+      let existing = [];
+      try {
+        const raw = localStorage.getItem("kagaz_custom_services");
+        if (raw) existing = JSON.parse(raw);
+      } catch (e) {}
+      existing.push(newObj);
+      localStorage.setItem("kagaz_custom_services", JSON.stringify(existing));
+
+      SERVICES_DATA.push(newObj);
+      selectedServices.add(newObj.id);
+      document.getElementById("new-srv-hi").value = "";
+      document.getElementById("new-srv-en").value = "";
+      document.getElementById("new-srv-fee").value = "";
+      document.getElementById("new-srv-docs").value = "";
+      renderCalculator();
+    }
+
+    function shareCombinedWhatsApp() {
+      if (lastMergedList.length === 0) return;
+      const srvNames = Array.from(selectedServices)
+        .map((id) => SERVICES_DATA.find((s) => s.id === id))
+        .filter(Boolean)
+        .map((s) => s[currentLang].title)
+        .join(" + ");
+      const lines = lastMergedList.map((item) => `• ${item.name} (${item.qtyLabel})`).join("\n");
+      const msg =
+        currentLang === "hi"
+          ? `*🧮 कागज़ रेडी — संयुक्त सूची*\n*सेवाएँ:* ${srvNames}\n*अनुमानित कुल खर्च:* ~₹${lastTotalFee}\n\n*कुल ज़रूरी प्रतियाँ:*\n${lines}\n\n_निर्माता: SHIVRAJ_`
+          : `*🧮 Kagaz Ready — Combined List*\n*Services:* ${srvNames}\n*Approx Total Cost:* ~₹${lastTotalFee}\n\n*Combined Copies Needed:*\n${lines}\n\n_Created by SHIVRAJ_`;
+      window.open(`https://wa.me/?text=${encodeURIComponent(msg)}`, "_blank");
+    }
+
+    function renderCalculator() {
+      applySharedHeaderFooter();
+      const t = UI_TEXT[currentLang];
+      document.getElementById("back-btn").textContent = t.backBtn;
+
+      document.getElementById("calc-heading").textContent =
+        currentLang === "hi"
+          ? "🧮 स्मार्ट फोटोकॉपी एवं ई-मित्र खर्च कैलकुलेटर"
+          : "🧮 Smart Photocopy & e-Mitra Cost Calculator";
+      document.getElementById("calc-sub").textContent =
+        currentLang === "hi"
+          ? "यदि आप एक साथ 2 या 3 सरकारी काम करवाना चाहते हैं, तो उन्हें चुनें — वेबसाइट स्वतः गिनकर बताएगी कि किस दस्तावेज़ की कुल कितनी फोटोकॉपी लगेंगी।"
+          : "Select multiple services you want to apply for together — the calculator automatically sums total photocopies and estimated cost.";
+      document.getElementById("calc-left-title").textContent =
+        currentLang === "hi" ? "1. सेवाएँ चुनें (एक से अधिक चुन सकते हैं):" : "1. Select Services:";
+      document.getElementById("calc-right-title").textContent =
+        currentLang === "hi" ? "2. कुल दस्तावेज़ और अनुमानित खर्च:" : "2. Combined Documents & Approx Cost:";
+
+      const leftList = document.getElementById("calc-services-list");
+      leftList.innerHTML = SERVICES_DATA.map((s) => {
+        const checked = selectedServices.has(s.id);
+        const isCustom = s.id.startsWith("custom-");
+        const delBtn = isCustom
+          ? `<button type="button" onclick="deleteCustomService(event, '${s.id}')" style="margin-left:auto;background:#fee2e2;color:#b91c1c;border:none;padding:4px 8px;border-radius:6px;font-size:12px;font-weight:800;cursor:pointer;">🗑️</button>`
+          : "";
+        return `
+          <div class="calc-check-item ${checked ? "active" : ""}" onclick="toggleCalcService('${s.id}')">
+            <div class="doc-check" style="width:30px;height:30px;font-size:17px;">${checked ? "✓" : ""}</div>
+            <div>
+              <strong style="display:block;font-size:15.5px;">${s[currentLang].title}</strong>
+              <span style="font-size:13px;color:#475569;">${s[currentLang].fee} | ${s[currentLang].time}</span>
+            </div>
+            ${delBtn}
+          </div>
+        `;
+      }).join("");
+
+      const resArea = document.getElementById("calc-result-area");
+      if (selectedServices.size === 0) {
+        lastMergedList = [];
+        resArea.innerHTML = `<p style="color:#64748b;padding:20px 0;">${
+          currentLang === "hi" ? "कृपया कम से कम एक सेवा चुनें।" : "Please select at least one service."
+        }</p>`;
+        return;
+      }
+
+      let totalFee = 0;
+      let maxDays = 0;
+      const mergedDocs = {};
+
+      selectedServices.forEach((sid) => {
+        const srv = SERVICES_DATA.find((s) => s.id === sid);
+        if (!srv) return;
+        totalFee += srv.avgFee;
+        if (srv.avgDays > maxDays) maxDays = srv.avgDays;
+
+        srv.docs.forEach((doc) => {
+          const key = doc.docKey;
+          if (!mergedDocs[key]) {
+            mergedDocs[key] = {
+              name: doc[currentLang].name,
+              photoUrl: doc.photoUrl,
+              tagType: doc.tagType,
+              count: doc.copies
+            };
+          } else {
+            mergedDocs[key].count += doc.copies;
+          }
+        });
+      });
+
+      lastTotalFee = totalFee;
+      lastMergedList = Object.values(mergedDocs).map((item) => {
+        const qtyLabel =
+          item.tagType === "photo"
+            ? `${item.count} ${currentLang === "hi" ? "फोटो" : "Photos"}`
+            : item.count > 0
+            ? `${item.count} ${currentLang === "hi" ? "फोटोकॉपी" : "Photocopies"}`
+            : currentLang === "hi"
+            ? "मोबाइल व ईमेल"
+            : "Active Mobile/Email";
+        return { ...item, qtyLabel };
+      });
+
+      const rowsHtml = lastMergedList
+        .map(
+          (item) => `
+            <div class="dedup-row">
+              <img src="${item.photoUrl}" alt="${item.name}" />
+              <div style="flex:1;">
+                <strong style="font-size:15.5px;display:block;">${item.name}</strong>
+              </div>
+              <span class="doc-tag tag-copy">${item.qtyLabel}</span>
+            </div>
+          `
+        )
+        .join("");
+
+      resArea.innerHTML = `
+        <div class="calc-summary-banner">
+          <div>
+            <div style="font-size:13px;opacity:0.9;">${currentLang === "hi" ? "अनुमानित कुल खर्च" : "Approx Total Fee"}</div>
+            <strong style="font-size:25px;">~₹${totalFee}</strong>
+          </div>
+          <div style="text-align:right;">
+            <div style="font-size:13px;opacity:0.9;">${currentLang === "hi" ? "अनुमानित समय" : "Est. Time"}</div>
+            <strong style="font-size:21px;">~${maxDays} ${currentLang === "hi" ? "दिन" : "days"}</strong>
+          </div>
+        </div>
+        <div>${rowsHtml}</div>
+        <button type="button" class="btn-whatsapp" style="width:100%;margin-top:14px;" onclick="shareCombinedWhatsApp()">
+          📲 ${currentLang === "hi" ? "व्हाट्सएप पर कुल सूची भेजें" : "Share Combined List on WhatsApp"}
+        </button>
+      `;
+    }
+  </script>
+</body>
+</html>

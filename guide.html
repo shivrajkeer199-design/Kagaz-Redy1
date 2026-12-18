@@ -1,0 +1,169 @@
+<!DOCTYPE html>
+<html lang="hi">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>ज़रूरी नियम व सावधानियाँ — कागज़ रेडी (SHIVRAJ)</title>
+  <link rel="icon" type="image/png" href="images/logo.png" />
+  <link rel="stylesheet" href="style.css" />
+</head>
+<body>
+  <header class="app-header">
+    <div class="header-top">
+      <a href="index.html" class="brand">
+        <img src="images/logo.png" alt="Kagaz Ready Logo" class="brand-logo-img" />
+        <div class="brand-text-wrap">
+          <h1><span id="brand-title-text">कागज़ रेडी</span> <span id="creator-chip" class="creator-chip">निर्माता: SHIVRAJ</span></h1>
+          <p id="app-subtitle">ई-मित्र जाने से पहले अपने सभी कागज़ जाँचें</p>
+        </div>
+      </a>
+      <div class="lang-switch" role="group" aria-label="Language Switcher">
+        <button type="button" id="btn-hi" class="lang-btn active" onclick="changeLang('hi')">हिंदी</button>
+        <button type="button" id="btn-en" class="lang-btn" onclick="changeLang('en')">English</button>
+      </div>
+    </div>
+    <div class="nav-strip-wrap">
+      <nav class="main-nav" aria-label="Main Navigation">
+        <a href="index.html" class="nav-link " id="nav-home">होम</a>
+        <a href="scanner.html" class="nav-link " id="nav-scanner">AI स्कैनर</a>
+        <a href="form-guide.html" class="nav-link " id="nav-form-guide">फॉर्म गाइड</a>
+        <a href="wizard.html" class="nav-link " id="nav-wizard">काम फाइंडर</a>
+        <a href="calculator.html" class="nav-link " id="nav-calc">फ़ीस कैलकुलेटर</a>
+        <a href="centers.html" class="nav-link " id="nav-centers">ई-मित्र व QR</a>
+        <a href="guide.html" class="nav-link active" id="nav-guide">ज़रूरी नियम</a>
+      </nav>
+    </div>
+  </header>
+
+  <main class="page-container">
+    <div class="checklist-topbar">
+      <a href="index.html" id="back-btn" class="back-home-link">← सभी सेवाएँ (होम)</a>
+    </div>
+
+    <section class="hero-card">
+      <div class="hero-text">
+        <h2 id="guide-heading">🛡️ ई-मित्र या सीएससी जाने से पहले 6 ज़रूरी नियम</h2>
+        <p id="guide-sub">इन आवश्यक नियमों का पालन करने से आपका आवेदन निरस्त नहीं होगा और आपको बार-बार केंद्र के चक्कर नहीं लगाने पड़ेंगे।</p>
+      </div>
+      <div class="hero-cta-group">
+        <button type="button" id="guide-audio-btn" class="hero-audio-btn" onclick="toggleGuideAudio()">
+          <span>🔊</span>
+          <span id="guide-audio-text">सभी नियम बोलकर सुनें</span>
+        </button>
+      </div>
+    </section>
+
+    <div id="guide-grid" class="guide-grid"></div>
+  </main>
+  <footer class="app-footer">
+    <div class="footer-inner">
+      <span id="footer-text">कागज़ रेडी प्रो — आम नागरिकों और विद्यार्थियों की सहायता हेतु डिजिटल पहल</span>
+      <span id="footer-credit" class="footer-credit-badge">डिज़ाइन एवं निर्माण: SHIVRAJ</span>
+    </div>
+  </footer>
+
+  <script src="data.js"></script>
+  <script src="voice.js"></script>
+  <script>
+    const TIPS_DATA = {
+      hi: {
+        heading: "🛡️ ई-मित्र या सीएससी जाने से पहले 6 ज़रूरी नियम",
+        sub: "इन आवश्यक नियमों का पालन करने से आपका आवेदन निरस्त नहीं होगा और आपको बार-बार केंद्र के चक्कर नहीं लगाने पड़ेंगे।",
+        btnPlay: "सभी नियम बोलकर सुनें",
+        cards: [
+          {
+            title: "1. आधार कार्ड से चालू मोबाइल नंबर लिंक रखें",
+            body: "जन आधार अपडेट, आयुष्मान कार्ड और छात्रवृत्ति आवेदन के लिए आधार ओटीपी आना अनिवार्य है। यदि मोबाइल नंबर बंद है तो पहले आधार केंद्र जाकर नया नंबर जुड़वाएं।"
+          },
+          {
+            title: "2. मूल दस्तावेज़ (Original) साथ अवश्य ले जाएं",
+            body: "फोटोकॉपी के साथ-साथ मूल आधार कार्ड, जन आधार, अंकतालिका और राशन कार्ड साथ रखें क्योंकि ई-मित्र संचालक मूल दस्तावेज़ स्कैन करके ही पोर्टल पर अपलोड करता है।"
+          },
+          {
+            title: "3. सभी दस्तावेज़ों में नाम व जन्म तिथि एक समान हो",
+            body: "आधार कार्ड, जन आधार कार्ड और 10वीं की अंकतालिका में आवेदक तथा पिता का नाम बिल्कुल एक जैसा होना चाहिए। वर्तनी में अंतर होने पर प्रमाण पत्र अटक सकता है।"
+          },
+          {
+            title: "4. बैंक खाता आधार (NPCI DBT) से सक्रिय हो",
+            body: "छात्रवृत्ति या सरकारी योजना की सहायता राशि सीधे बैंक खाते में प्राप्त करने के लिए खाते में आधार सीडिंग (NPCI DBT) चालू होना ज़रूरी है।"
+          },
+          {
+            title: "5. आवेदन के बाद टोकन रसीद अवश्य लें",
+            body: "ई-मित्र पर शुल्क जमा करने के बाद कंप्यूटर से निकली आधिकारिक रसीद ज़रूर लें। इस रसीद पर दर्ज संख्या से आप आवेदन की स्थिति ऑनलाइन जाँच सकते हैं।"
+          },
+          {
+            title: "6. ताज़ा पासपोर्ट फोटो और स्व-हस्ताक्षरित प्रतियाँ रखें",
+            body: "सभी फोटोकॉपी के नीचे आवेदक के हस्ताक्षर कर लें और 3 माह से अधिक पुरानी फोटो का उपयोग न करें।"
+          }
+        ]
+      },
+      en: {
+        heading: "🛡️ 6 Essential Rules Before Visiting e-Mitra / CSC",
+        sub: "Following these guidelines prevents form rejection and saves repeat visits.",
+        btnPlay: "Listen to All Rules",
+        cards: [
+          {
+            title: "1. Keep Mobile Number Linked to Aadhaar",
+            body: "Aadhaar OTP is mandatory for Jan Aadhaar updates, Ayushman Card, and Scholarships. Update your mobile number at an Aadhaar center first if inactive."
+          },
+          {
+            title: "2. Always Carry Original Documents",
+            body: "Along with photocopies, carry original Aadhaar, Jan Aadhaar, Marksheet, and Ration Card because the operator scans original documents for upload."
+          },
+          {
+            title: "3. Match Name & Date of Birth Across Cards",
+            body: "Your name, father's name, and date of birth must match across Aadhaar, Jan Aadhaar, and 10th Marksheet to avoid verification delays."
+          },
+          {
+            title: "4. Ensure Bank Account is NPCI / Aadhaar Seeded",
+            body: "For scholarships and direct benefit transfers, ensure Aadhaar seeding (NPCI DBT) is active on your bank account."
+          },
+          {
+            title: "5. Always Collect the Official Token Receipt",
+            body: "After paying the fee, collect the printed e-Mitra transaction receipt to track your application status online."
+          },
+          {
+            title: "6. Carry Recent Photos & Self-Attested Copies",
+            body: "Sign at the bottom of your photocopies and carry recent color photographs not older than 3 months."
+          }
+        ]
+      }
+    };
+
+    onSpeechStateChange = (speaking) => {
+      const btn = document.getElementById("guide-audio-btn");
+      const txt = document.getElementById("guide-audio-text");
+      if (btn) btn.classList.toggle("speaking", speaking);
+      if (txt) txt.textContent = speaking ? UI_TEXT[currentLang].audioStop : TIPS_DATA[currentLang].btnPlay;
+    };
+
+    document.addEventListener("DOMContentLoaded", renderGuidePage);
+
+    function changeLang(lang) {
+      stopVoice();
+      saveLanguagePref(lang);
+      renderGuidePage();
+    }
+
+    function renderGuidePage() {
+      applySharedHeaderFooter();
+      const t = UI_TEXT[currentLang];
+      const g = TIPS_DATA[currentLang];
+      document.getElementById("back-btn").textContent = t.backBtn;
+      document.getElementById("guide-heading").textContent = g.heading;
+      document.getElementById("guide-sub").textContent = g.sub;
+      document.getElementById("guide-audio-text").textContent = isSpeaking ? t.audioStop : g.btnPlay;
+
+      document.getElementById("guide-grid").innerHTML = g.cards
+        .map((c) => `<article class="guide-card"><h3>${c.title}</h3><p>${c.body}</p></article>`)
+        .join("");
+    }
+
+    function toggleGuideAudio() {
+      if (isSpeaking) { stopVoice(); return; }
+      const items = TIPS_DATA[currentLang].cards.map((c) => ({ text: `${c.title}। ${c.body}`, docIndex: -1 }));
+      startVoiceQueue(items);
+    }
+  </script>
+</body>
+</html>

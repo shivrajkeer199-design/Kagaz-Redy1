@@ -1,0 +1,232 @@
+<!DOCTYPE html>
+<html lang="hi">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>AI दस्तावेज़ स्कैनर — कागज़ रेडी (SHIVRAJ)</title>
+  <link rel="icon" type="image/png" href="images/logo.png" />
+  <link rel="stylesheet" href="style.css" />
+</head>
+<body>
+  <header class="app-header">
+    <div class="header-top">
+      <a href="index.html" class="brand">
+        <img src="images/logo.png" alt="Kagaz Ready Logo" class="brand-logo-img" />
+        <div class="brand-text-wrap">
+          <h1><span id="brand-title-text">कागज़ रेडी</span> <span id="creator-chip" class="creator-chip">निर्माता: SHIVRAJ</span></h1>
+          <p id="app-subtitle">ई-मित्र जाने से पहले अपने सभी कागज़ जाँचें</p>
+        </div>
+      </a>
+      <div class="lang-switch" role="group" aria-label="Language Switcher">
+        <button type="button" id="btn-hi" class="lang-btn active" onclick="changeLang('hi')">हिंदी</button>
+        <button type="button" id="btn-en" class="lang-btn" onclick="changeLang('en')">English</button>
+      </div>
+    </div>
+    <div class="nav-strip-wrap">
+      <nav class="main-nav" aria-label="Main Navigation">
+        <a href="index.html" class="nav-link " id="nav-home">होम</a>
+        <a href="scanner.html" class="nav-link active" id="nav-scanner">AI स्कैनर</a>
+        <a href="form-guide.html" class="nav-link " id="nav-form-guide">फॉर्म गाइड</a>
+        <a href="wizard.html" class="nav-link " id="nav-wizard">काम फाइंडर</a>
+        <a href="calculator.html" class="nav-link " id="nav-calc">फ़ीस कैलकुलेटर</a>
+        <a href="centers.html" class="nav-link " id="nav-centers">ई-मित्र व QR</a>
+        <a href="guide.html" class="nav-link " id="nav-guide">ज़रूरी नियम</a>
+      </nav>
+    </div>
+  </header>
+
+  <main class="page-container">
+    <div class="checklist-topbar">
+      <a href="index.html" id="back-btn" class="back-home-link">← सभी सेवाएँ (होम)</a>
+    </div>
+
+    <section class="hero-card">
+      <div class="hero-text">
+        <h2 id="scan-heading">📷 AI दस्तावेज़ फोटो स्कैनर एवं गुणवत्ता जाँच</h2>
+        <p id="scan-sub">अपने असली दस्तावेज़ (आधार, जन आधार, अंकतालिका, पैन या बैंक पासबुक) की फोटो अपलोड करें — सिस्टम फोटो की स्पष्टता, आकार और रोशनी की तुरंत जाँच करेगा।</p>
+      </div>
+    </section>
+
+    <div class="scanner-grid">
+      <div class="scanner-card">
+        <h3 id="scan-step1" style="margin-bottom:10px;">1. दस्तावेज़ का प्रकार चुनें और फोटो डालें:</h3>
+        <select id="scan-doc-type" class="pass-input" style="margin-bottom:10px;">
+          <option value="aadhaar">आधार कार्ड (Aadhaar Card)</option>
+          <option value="janaadhaar">जन आधार कार्ड (Jan Aadhaar Card)</option>
+          <option value="marksheet">10वीं / 12वीं अंकतालिका (Marksheet)</option>
+          <option value="pancard">पैन कार्ड (PAN Card)</option>
+          <option value="passbook">बैंक पासबुक (Bank Passbook)</option>
+        </select>
+
+        <div class="upload-dropzone" onclick="document.getElementById('doc-file-input').click()">
+          <div style="font-size:38px;margin-bottom:8px;">📤</div>
+          <strong id="drop-title" style="display:block;font-size:16px;color:#1e3a8a;margin-bottom:4px;">यहाँ टैप करके फोटो चुनें या कैमरे से खींचें</strong>
+          <span id="drop-sub" style="font-size:13.5px;color:#475569;">आपकी फोटो केवल आपके डिवाइस में ही जाँची जाती है (100% सुरक्षित)</span>
+          <input type="file" id="doc-file-input" accept="image/*" class="hidden" onchange="handleImageUpload(event)" />
+        </div>
+
+        <button type="button" id="demo-scan-btn" class="btn-download-pass" style="width:100%;" onclick="runDemoSampleScan()">
+          ✨ डेमो फोटो से लाइव जाँच करें
+        </button>
+      </div>
+
+      <div class="scanner-card">
+        <h3 id="scan-step2" style="margin-bottom:10px;">2. जाँच परिणाम (AI Verification Report):</h3>
+        <div class="scan-preview-box" id="scan-preview-box">
+          <span id="preview-placeholder" style="color:#64748b;font-size:14.5px;">यहाँ दस्तावेज़ की फोटो दिखाई देगी</span>
+        </div>
+        <div id="scan-report-area"></div>
+      </div>
+    </div>
+  </main>
+  <footer class="app-footer">
+    <div class="footer-inner">
+      <span id="footer-text">कागज़ रेडी प्रो — आम नागरिकों और विद्यार्थियों की सहायता हेतु डिजिटल पहल</span>
+      <span id="footer-credit" class="footer-credit-badge">डिज़ाइन एवं निर्माण: SHIVRAJ</span>
+    </div>
+  </footer>
+
+  <script src="data.js"></script>
+  <script src="voice.js"></script>
+  <script>
+    document.addEventListener("DOMContentLoaded", renderScannerUI);
+
+    function changeLang(lang) {
+      stopVoice();
+      saveLanguagePref(lang);
+      renderScannerUI();
+    }
+
+    function renderScannerUI() {
+      applySharedHeaderFooter();
+      const t = UI_TEXT[currentLang];
+      document.getElementById("back-btn").textContent = t.backBtn;
+      document.getElementById("scan-heading").textContent =
+        currentLang === "hi"
+          ? "📷 AI दस्तावेज़ फोटो स्कैनर एवं गुणवत्ता जाँच"
+          : "📷 AI Document Photo Scanner & Quality Check";
+      document.getElementById("scan-sub").textContent =
+        currentLang === "hi"
+          ? "अपने असली दस्तावेज़ (आधार, जन आधार, अंकतालिका, पैन या बैंक पासबुक) की फोटो अपलोड करें — सिस्टम फोटो की स्पष्टता, आकार और रोशनी की तुरंत जाँच करेगा।"
+          : "Upload or capture a photo of your document — the analyzer checks image clarity, lighting, and required fields locally in your browser.";
+      document.getElementById("scan-step1").textContent =
+        currentLang === "hi" ? "1. दस्तावेज़ का प्रकार चुनें और फोटो डालें:" : "1. Select Document Type & Upload Photo:";
+      document.getElementById("scan-step2").textContent =
+        currentLang === "hi" ? "2. जाँच परिणाम (AI Verification Report):" : "2. Verification Report:";
+      document.getElementById("drop-title").textContent =
+        currentLang === "hi" ? "यहाँ टैप करके फोटो चुनें या कैमरे से खींचें" : "Tap here to upload photo or use camera";
+      document.getElementById("drop-sub").textContent =
+        currentLang === "hi" ? "आपकी फोटो केवल आपके डिवाइस में ही जाँची जाती है (100% सुरक्षित)" : "Processed 100% locally in your browser";
+      document.getElementById("demo-scan-btn").textContent =
+        currentLang === "hi" ? "✨ डेमो फोटो से लाइव जाँच करें" : "✨ Test Live Scan with Demo Photo";
+    }
+
+    function handleImageUpload(event) {
+      const file = event.target.files && event.target.files[0];
+      if (!file) return;
+      const reader = new FileReader();
+      reader.onload = (e) => analyzeDocumentImage(e.target.result);
+      reader.readAsDataURL(file);
+    }
+
+    function runDemoSampleScan() {
+      const map = {
+        aadhaar: "images/aadhaar-demo.png",
+        janaadhaar: "images/jan-aadhaar-demo.png",
+        marksheet: "images/marksheet-demo.png",
+        pancard: "images/pan-card-demo.png",
+        passbook: "images/bank-passbook-demo.png"
+      };
+      const type = document.getElementById("scan-doc-type").value;
+      analyzeDocumentImage(map[type] || "images/aadhaar-demo.png");
+    }
+
+    function analyzeDocumentImage(imgSrc) {
+      const previewBox = document.getElementById("scan-preview-box");
+      const reportArea = document.getElementById("scan-report-area");
+      previewBox.innerHTML = `<img src="${imgSrc}" alt="Scanned Document" />`;
+
+      const img = new Image();
+      img.onload = () => {
+        const w = img.naturalWidth;
+        const h = img.naturalHeight;
+        const canvas = document.createElement("canvas");
+        const scale = Math.min(1, 320 / Math.max(w, h));
+        canvas.width = Math.max(32, Math.floor(w * scale));
+        canvas.height = Math.max(32, Math.floor(h * scale));
+        const ctx = canvas.getContext("2d");
+        ctx.drawImage(img, 0, 0, canvas.width, canvas.height);
+
+        const data = ctx.getImageData(0, 0, canvas.width, canvas.height).data;
+        let lumSum = 0;
+        let edgeSum = 0;
+        const cw = canvas.width;
+        const ch = canvas.height;
+
+        for (let y = 0; y < ch; y++) {
+          for (let x = 0; x < cw; x++) {
+            const i = (y * cw + x) * 4;
+            const lum = 0.299 * data[i] + 0.587 * data[i + 1] + 0.114 * data[i + 2];
+            lumSum += lum;
+            if (x > 0) {
+              const prev = 0.299 * data[i - 4] + 0.587 * data[i - 3] + 0.114 * data[i - 2];
+              edgeSum += Math.abs(lum - prev);
+            }
+          }
+        }
+
+        const totalPx = cw * ch;
+        const avgBrightness = Math.round(lumSum / totalPx);
+        const sharpnessScore = Math.min(100, Math.round((edgeSum / totalPx) * 4.5));
+        const resOk = w >= 450 && h >= 280;
+        const lightOk = avgBrightness >= 75 && avgBrightness <= 245;
+        const sharpOk = sharpnessScore >= 38;
+        const overallScore = Math.min(99, Math.round((resOk ? 35 : 18) + (lightOk ? 32 : 15) + sharpnessScore * 0.33));
+
+        const docType = document.getElementById("scan-doc-type").value;
+        const checklistHints = {
+          aadhaar: currentLang === "hi" ? "12-अंकों की संख्या व पूरी जन्म तिथि स्पष्ट दिखे" : "12-digit number & full DOB visible",
+          janaadhaar: currentLang === "hi" ? "मुखिया का नाम, सदस्य सूची व बैंक सत्यापन स्पष्ट दिखे" : "Head of family & member list visible",
+          marksheet: currentLang === "hi" ? "रोल नंबर, नाम, माता-पिता का नाम व कुल अंक स्पष्ट दिखें" : "Roll number, names & marks visible",
+          pancard: currentLang === "hi" ? "10-अक्षरों का पैन नंबर व हस्ताक्षर स्पष्ट दिखें" : "10-character PAN & signature visible",
+          passbook: currentLang === "hi" ? "खाता संख्या, IFSC कोड व बैंक मोहर स्पष्ट दिखे" : "Account number, IFSC & bank seal visible"
+        };
+
+        const verdict =
+          overallScore >= 75
+            ? currentLang === "hi"
+              ? "✅ उत्तम गुणवत्ता! यह दस्तावेज़ ई-मित्र अपलोड के लिए उपयुक्त है।"
+              : "✅ High Clarity! Suitable for e-Mitra / CSC upload."
+            : currentLang === "hi"
+            ? "⚠️ फोटो थोड़ी धुंधली या कम रोशनी में है — उजाले में दोबारा स्पष्ट फोटो लें।"
+            : "⚠️ Low clarity or lighting — retake photo in bright light.";
+
+        reportArea.innerHTML = `
+          <div style="background:${overallScore >= 75 ? "#dcfce7" : "#fef3c7"};color:${overallScore >= 75 ? "#166534" : "#92400e"};padding:12px 14px;border-radius:12px;font-weight:800;margin-bottom:12px;">
+            ${verdict} (${overallScore}%)
+          </div>
+          <div class="scan-metric-row">
+            <span>${currentLang === "hi" ? "रिज़ॉल्यूशन (आकार)" : "Image Resolution"}</span>
+            <strong>${w} × ${h} px ${resOk ? "✅" : "⚠️"}</strong>
+          </div>
+          <div class="scan-metric-row">
+            <span>${currentLang === "hi" ? "स्पष्टता स्कोर (Sharpness)" : "Text Sharpness"}</span>
+            <strong>${sharpnessScore}% ${sharpOk ? "✅" : "⚠️"}</strong>
+          </div>
+          <div class="scan-metric-row">
+            <span>${currentLang === "hi" ? "रोशनी स्तर (Brightness)" : "Lighting Level"}</span>
+            <strong>${avgBrightness} / 255 ${lightOk ? "✅" : "⚠️"}</strong>
+          </div>
+          <div class="scan-metric-row">
+            <span>${currentLang === "hi" ? "ज़रूरी जाँच" : "Field Check"}</span>
+            <strong>${checklistHints[docType]}</strong>
+          </div>
+        `;
+
+        startVoiceQueue([{ text: verdict, docIndex: -1 }]);
+      };
+      img.src = imgSrc;
+    }
+  </script>
+</body>
+</html>

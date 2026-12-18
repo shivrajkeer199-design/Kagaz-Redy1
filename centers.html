@@ -1,0 +1,239 @@
+<!DOCTYPE html>
+<html lang="hi">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>ई-मित्र केंद्र व QR पोस्टर — कागज़ रेडी (SHIVRAJ)</title>
+  <link rel="icon" type="image/png" href="images/logo.png" />
+  <link rel="stylesheet" href="style.css" />
+</head>
+<body>
+  <header class="app-header">
+    <div class="header-top">
+      <a href="index.html" class="brand">
+        <img src="images/logo.png" alt="Kagaz Ready Logo" class="brand-logo-img" />
+        <div class="brand-text-wrap">
+          <h1><span id="brand-title-text">कागज़ रेडी</span> <span id="creator-chip" class="creator-chip">निर्माता: SHIVRAJ</span></h1>
+          <p id="app-subtitle">ई-मित्र जाने से पहले अपने सभी कागज़ जाँचें</p>
+        </div>
+      </a>
+      <div class="lang-switch" role="group" aria-label="Language Switcher">
+        <button type="button" id="btn-hi" class="lang-btn active" onclick="changeLang('hi')">हिंदी</button>
+        <button type="button" id="btn-en" class="lang-btn" onclick="changeLang('en')">English</button>
+      </div>
+    </div>
+    <div class="nav-strip-wrap">
+      <nav class="main-nav" aria-label="Main Navigation">
+        <a href="index.html" class="nav-link " id="nav-home">होम</a>
+        <a href="scanner.html" class="nav-link " id="nav-scanner">AI स्कैनर</a>
+        <a href="form-guide.html" class="nav-link " id="nav-form-guide">फॉर्म गाइड</a>
+        <a href="wizard.html" class="nav-link " id="nav-wizard">काम फाइंडर</a>
+        <a href="calculator.html" class="nav-link " id="nav-calc">फ़ीस कैलकुलेटर</a>
+        <a href="centers.html" class="nav-link active" id="nav-centers">ई-मित्र व QR</a>
+        <a href="guide.html" class="nav-link " id="nav-guide">ज़रूरी नियम</a>
+      </nav>
+    </div>
+  </header>
+
+  <main class="page-container">
+    <div class="checklist-topbar">
+      <a href="index.html" id="back-btn" class="back-home-link">← सभी सेवाएँ (होम)</a>
+    </div>
+
+    <section class="hero-card">
+      <div class="hero-text">
+        <h2 id="cent-heading">📍 नज़दीकी ई-मित्र केंद्र खोजें एवं असली स्कैन होने वाला QR पोस्टर बनाएं</h2>
+        <p id="cent-sub">अपने क्षेत्र के नज़दीकी ई-मित्र या सीएससी केंद्र का पता लगाएं, या अपनी दुकान पर लगाने के लिए 100% असली स्कैन होने वाला QR कोड पोस्टर डाउनलोड करें।</p>
+      </div>
+    </section>
+
+    <div class="centers-grid">
+      <div class="calc-panel">
+        <h3 id="loc-title" style="margin-bottom:10px;">1. अपने पास का ई-मित्र / सीएससी केंद्र खोजें</h3>
+        <p id="loc-sub" style="font-size:14.5px;color:#475569;margin-bottom:12px;">अपना गाँव, कस्बा या शहर लिखें और गूगल मैप्स पर नज़दीकी ई-मित्र केंद्र देखें:</p>
+        <input type="text" id="city-search-input" class="pass-input" style="margin-bottom:12px;" placeholder="अपना गाँव या शहर लिखें (जैसे: अजमेर, भीलवाड़ा)" />
+        <button type="button" id="maps-open-btn" class="btn-whatsapp" style="width:100%;margin-bottom:14px;" onclick="searchEmitraOnMaps()">
+          🗺️ गूगल मैप्स पर ई-मित्र केंद्र देखें
+        </button>
+
+        <div style="background:#f8fafc;border:1.5px solid #cbd5e1;border-radius:14px;padding:14px;">
+          <h4 style="margin-bottom:8px;color:#1e3a8a;" id="hours-title">🕒 सामान्य कार्य समय व सुझाव:</h4>
+          <ul style="padding-left:18px;font-size:14px;color:#334155;line-height:1.6;" id="hours-list">
+            <li>अधिकांश ई-मित्र केंद्र सुबह 9:30 से शाम 7:00 बजे तक खुले रहते हैं।</li>
+            <li>आवेदन जमा करने के बाद ई-मित्र से <strong>टोकन रसीद (Transaction Receipt)</strong> अवश्य प्राप्त करें।</li>
+            <li>रसीद पर लिखे टोकन नंबर से आप घर बैठे आवेदन की स्थिति ऑनलाइन देख सकते हैं।</li>
+          </ul>
+        </div>
+      </div>
+
+      <div class="calc-panel">
+        <h3 id="qr-title" style="margin-bottom:10px;">2. असली स्कैन होने वाला QR कोड व दुकान पोस्टर बनाएं</h3>
+        <p id="qr-sub" style="font-size:14.5px;color:#475569;margin-bottom:12px;">नीचे अपनी दुकान का नाम और वेबसाइट लिंक जाँचें — किसी भी मोबाइल कैमरे से स्कैन करते ही सीधे आपकी वेबसाइट खुलेगी:</p>
+
+        <div class="pass-inputs-row" style="grid-template-columns: 1fr 1fr; margin-bottom:10px;">
+          <input type="text" id="shop-name-input" class="pass-input" placeholder="केंद्र का नाम (जैसे: श्री बालाजी ई-मित्र)" oninput="drawShopPoster()" />
+          <input type="text" id="shop-phone-input" class="pass-input" placeholder="पता / मोबाइल (जैसे: मुख्य बाज़ार, अजमेर)" oninput="drawShopPoster()" />
+        </div>
+
+        <input type="url" id="qr-url-input" class="pass-input" style="margin-bottom:10px;" value="https://dacumentchek.netlify.app" oninput="drawShopPoster()" />
+
+        <div style="display:grid;grid-template-columns: 1.4fr 1fr;gap:10px;">
+          <button type="button" id="download-poster-btn" class="btn-download-pass" onclick="downloadPosterPNG()">
+            📥 पूरा पोस्टर डाउनलोड करें
+          </button>
+          <button type="button" id="download-qr-only-btn" class="btn-print" onclick="downloadStandaloneQR()">
+            📷 सिर्फ QR डाउनलोड
+          </button>
+        </div>
+
+        <div class="poster-preview-wrap">
+          <div style="background:#dcfce7;color:#166534;font-size:13px;font-weight:800;padding:6px 10px;border-radius:8px;margin-bottom:10px;">
+            ✅ असली ISO QR कोड सक्रिय — फोन कैमरे से सीधे स्कैन करके जाँचें!
+          </div>
+          <canvas id="poster-canvas" width="600" height="840"></canvas>
+        </div>
+      </div>
+    </div>
+  </main>
+  <footer class="app-footer">
+    <div class="footer-inner">
+      <span id="footer-text">कागज़ रेडी प्रो — आम नागरिकों और विद्यार्थियों की सहायता हेतु डिजिटल पहल</span>
+      <span id="footer-credit" class="footer-credit-badge">डिज़ाइन एवं निर्माण: SHIVRAJ</span>
+    </div>
+  </footer>
+
+  <script src="data.js"></script>
+  <script src="voice.js"></script>
+  <script src="qr.js"></script>
+  <script>
+    const logoImg = new Image();
+    logoImg.src = "images/logo.png";
+    logoImg.onload = () => drawShopPoster();
+
+    document.addEventListener("DOMContentLoaded", () => {
+      if (window.location.href.startsWith("http")) {
+        document.getElementById("qr-url-input").value = window.location.origin;
+      }
+      renderCentersUI();
+      drawShopPoster();
+    });
+
+    function changeLang(lang) {
+      saveLanguagePref(lang);
+      renderCentersUI();
+      drawShopPoster();
+    }
+
+    function renderCentersUI() {
+      applySharedHeaderFooter();
+      document.getElementById("back-btn").textContent = UI_TEXT[currentLang].backBtn;
+    }
+
+    function searchEmitraOnMaps() {
+      const place = document.getElementById("city-search-input").value.trim();
+      const q = place ? `e-Mitra CSC center in ${place}` : "e-Mitra CSC center near me";
+      window.open(`https://www.google.com/maps/search/${encodeURIComponent(q)}`, "_blank");
+    }
+
+    function drawShopPoster() {
+      const canvas = document.getElementById("poster-canvas");
+      const ctx = canvas.getContext("2d");
+      const shopName = (document.getElementById("shop-name-input").value || "ई-मित्र एवं सीएससी सेवा केंद्र").trim();
+      const shopSub = (document.getElementById("shop-phone-input").value || "डिजिटल दस्तावेज़ जाँच सुविधा केंद्र").trim();
+      const targetUrl = (document.getElementById("qr-url-input").value || "https://dacumentchek.netlify.app").trim();
+
+      ctx.fillStyle = "#ffffff";
+      ctx.fillRect(0, 0, canvas.width, canvas.height);
+
+      ctx.strokeStyle = "#1e3a8a";
+      ctx.lineWidth = 10;
+      ctx.strokeRect(14, 14, canvas.width - 28, canvas.height - 28);
+
+      ctx.fillStyle = "#1e3a8a";
+      ctx.fillRect(14, 14, canvas.width - 28, 142);
+
+      if (logoImg.complete && logoImg.naturalWidth > 0) {
+        ctx.drawImage(logoImg, 36, 36, 92, 92);
+      }
+
+      ctx.fillStyle = "#ffffff";
+      ctx.font = "bold 26px sans-serif";
+      ctx.fillText(shopName.slice(0, 26), 146, 74);
+
+      ctx.fillStyle = "#fde68a";
+      ctx.font = "17px sans-serif";
+      ctx.fillText(shopSub.slice(0, 34), 146, 110);
+
+      ctx.fillStyle = "#dc2626";
+      ctx.font = "bold 24px sans-serif";
+      ctx.textAlign = "center";
+      ctx.fillText("लाइन में लगने से पहले अपने कागज़ जाँचें!", canvas.width / 2, 206);
+
+      ctx.fillStyle = "#334155";
+      ctx.font = "17px sans-serif";
+      ctx.fillText("अपने मोबाइल कैमरे से यह QR कोड स्कैन करें:", canvas.width / 2, 238);
+
+      // Draw 100% Real Scannable ISO QR Code with crisp border
+      const qrSize = 280;
+      const qrX = (canvas.width - qrSize) / 2;
+      const qrY = 260;
+      ctx.strokeStyle = "#1e3a8a";
+      ctx.lineWidth = 4;
+      ctx.strokeRect(qrX - 4, qrY - 4, qrSize + 8, qrSize + 8);
+
+      if (window.KagazQR) {
+        window.KagazQR.drawOnCanvas(ctx, qrX, qrY, qrSize, targetUrl);
+      }
+
+      ctx.fillStyle = "#eff6ff";
+      ctx.fillRect(54, 560, canvas.width - 108, 42);
+      ctx.fillStyle = "#1e40af";
+      ctx.font = "bold 17px sans-serif";
+      ctx.fillText(targetUrl.replace(/^https?:\/\//, ""), canvas.width / 2, 587);
+
+      ctx.textAlign = "left";
+      ctx.fillStyle = "#0f172a";
+      ctx.font = "bold 17px sans-serif";
+      ctx.fillText("✅ मूल निवास, जाति, आय, जन आधार व पैन कार्ड सूची", 64, 644);
+      ctx.fillText("✅ असली डेमो फोटो और शुद्ध हिंदी में बोलने वाली गाइड", 64, 680);
+      ctx.fillText("✅ फोटोकॉपी और खर्च की पहले से सही जानकारी", 64, 716);
+
+      ctx.fillStyle = "#0f172a";
+      ctx.fillRect(14, canvas.height - 68, canvas.width - 28, 54);
+      ctx.fillStyle = "#fbbf24";
+      ctx.font = "bold 16px sans-serif";
+      ctx.textAlign = "center";
+      ctx.fillText("Kagaz Ready Pro • Designed & Developed by SHIVRAJ", canvas.width / 2, canvas.height - 34);
+      ctx.textAlign = "left";
+    }
+
+    function downloadPosterPNG() {
+      drawShopPoster();
+      const canvas = document.getElementById("poster-canvas");
+      const link = document.createElement("a");
+      link.download = "Kagaz-Ready-eMitra-QR-Poster.png";
+      link.href = canvas.toDataURL("image/png");
+      document.body.appendChild(link);
+      link.click();
+      document.body.removeChild(link);
+    }
+
+    function downloadStandaloneQR() {
+      const targetUrl = (document.getElementById("qr-url-input").value || "https://dacumentchek.netlify.app").trim();
+      const qrCanvas = document.createElement("canvas");
+      qrCanvas.width = 520;
+      qrCanvas.height = 520;
+      const qctx = qrCanvas.getContext("2d");
+      if (window.KagazQR) {
+        window.KagazQR.drawOnCanvas(qctx, 0, 0, 520, targetUrl);
+      }
+      const link = document.createElement("a");
+      link.download = "Kagaz-Ready-QR-Code.png";
+      link.href = qrCanvas.toDataURL("image/png");
+      document.body.appendChild(link);
+      link.click();
+      document.body.removeChild(link);
+    }
+  </script>
+</body>
+</html>

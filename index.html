@@ -1,0 +1,279 @@
+<!DOCTYPE html>
+<html lang="hi">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>कागज़ रेडी (Kagaz Ready) — Created by SHIVRAJ</title>
+  <link rel="icon" type="image/png" href="images/logo.png" />
+  <link rel="manifest" href="manifest.json" />
+  <meta name="theme-color" content="#1e3a8a" />
+  <link rel="stylesheet" href="style.css" />
+</head>
+<body>
+  <header class="app-header">
+    <div class="header-top">
+      <a href="index.html" class="brand">
+        <img src="images/logo.png" alt="Kagaz Ready Logo" class="brand-logo-img" />
+        <div class="brand-text-wrap">
+          <h1><span id="brand-title-text">कागज़ रेडी</span> <span id="creator-chip" class="creator-chip">निर्माता: SHIVRAJ</span></h1>
+          <p id="app-subtitle">ई-मित्र जाने से पहले अपने सभी कागज़ जाँचें</p>
+        </div>
+      </a>
+      <div class="lang-switch" role="group" aria-label="Language Switcher">
+        <button type="button" id="btn-hi" class="lang-btn active" onclick="changeLang('hi')">हिंदी</button>
+        <button type="button" id="btn-en" class="lang-btn" onclick="changeLang('en')">English</button>
+      </div>
+    </div>
+    <div class="nav-strip-wrap">
+      <nav class="main-nav" aria-label="Main Navigation">
+        <a href="index.html" class="nav-link active" id="nav-home">होम</a>
+        <a href="scanner.html" class="nav-link " id="nav-scanner">AI स्कैनर</a>
+        <a href="form-guide.html" class="nav-link " id="nav-form-guide">फॉर्म गाइड</a>
+        <a href="wizard.html" class="nav-link " id="nav-wizard">काम फाइंडर</a>
+        <a href="calculator.html" class="nav-link " id="nav-calc">फ़ीस कैलकुलेटर</a>
+        <a href="centers.html" class="nav-link " id="nav-centers">ई-मित्र व QR</a>
+        <a href="guide.html" class="nav-link " id="nav-guide">ज़रूरी नियम</a>
+      </nav>
+    </div>
+  </header>
+
+  <main class="page-container">
+    <section class="hero-card">
+      <div class="hero-text">
+        <h2 id="hero-title">ई-मित्र या सीएससी जाने से पहले अपने सभी दस्तावेज़ तैयार करें</h2>
+        <p id="hero-desc">किसी भी सरकारी काम को चुनें, असली डेमो फोटो देखकर दस्तावेज़ पहचानें, शुद्ध हिंदी में बोलकर सुनें और अपना सत्यापन पास डाउनलोड करें।</p>
+      </div>
+      <div class="hero-cta-group">
+        <button type="button" id="hero-audio-btn" class="hero-audio-btn" onclick="toggleHeroAudio()">
+          <span>🔊</span>
+          <span id="hero-audio-text">परिचय सुनें</span>
+        </button>
+        <a href="wizard.html" id="hero-wizard-btn" class="hero-wizard-btn">🧭 सही काम खोजें</a>
+      </div>
+    </section>
+
+    <div class="toolbar-row">
+      <div class="search-box">
+        <span class="search-icon" aria-hidden="true">🔍</span>
+        <input
+          type="text"
+          id="search-input"
+          placeholder="कौन-सा काम करवाना है? (जैसे: आय, जाति, मूल निवास, पैन...)"
+          oninput="handleSearch()"
+          autocomplete="off"
+        />
+        <button type="button" id="clear-search" class="clear-btn hidden" onclick="clearSearch()" aria-label="Clear search">✕</button>
+      </div>
+
+      <div class="filter-chips" id="filter-chips">
+        <button type="button" class="chip active" data-cat="all" onclick="setCategory('all')" id="chip-all">सभी सेवाएँ</button>
+        <button type="button" class="chip" data-cat="certificate" onclick="setCategory('certificate')" id="chip-cert">प्रमाण पत्र</button>
+        <button type="button" class="chip" data-cat="card" onclick="setCategory('card')" id="chip-card">पहचान व कार्ड</button>
+        <button type="button" class="chip" data-cat="scheme" onclick="setCategory('scheme')" id="chip-scheme">छात्र व योजनाएँ</button>
+      </div>
+    </div>
+
+    <div class="section-header-row">
+      <h2 id="popular-heading" class="section-title">सरकारी सेवा चुनें (फोटो व दस्तावेज़ देखें)</h2>
+      <span id="service-count-pill" class="count-pill">8</span>
+    </div>
+
+    <div id="services-grid" class="services-grid"></div>
+
+    <div class="section-header-row" style="margin-top:26px;">
+      <h2 class="section-title" id="tools-section-heading">स्मार्ट डिजिटल सुविधाएँ</h2>
+    </div>
+
+    <section class="feature-hub-grid">
+      <a href="scanner.html" class="feature-pill-card">
+        <div class="fp-icon">📷</div>
+        <div>
+          <div class="fp-title" id="fp1-title">AI दस्तावेज़ स्कैनर</div>
+          <div class="fp-sub" id="fp1-sub">फोटो अपलोड करके दस्तावेज़ की स्पष्टता जाँचें</div>
+        </div>
+      </a>
+      <a href="form-guide.html" class="feature-pill-card">
+        <div class="fp-icon">✍️</div>
+        <div>
+          <div class="fp-title" id="fp2-title">फॉर्म भरने की गाइड</div>
+          <div class="fp-sub" id="fp2-sub">ऑफलाइन फॉर्म पर नंबर दबाकर भरना सीखें</div>
+        </div>
+      </a>
+      <a href="wizard.html" class="feature-pill-card">
+        <div class="fp-icon">🧭</div>
+        <div>
+          <div class="fp-title" id="fp3-title">स्मार्ट काम फाइंडर</div>
+          <div class="fp-sub" id="fp3-sub">अपने लक्ष्य के अनुसार चरणबद्ध रोडमैप पाएं</div>
+        </div>
+      </a>
+      <a href="calculator.html" class="feature-pill-card">
+        <div class="fp-icon">🧮</div>
+        <div>
+          <div class="fp-title" id="fp4-title">फ़ीस व फोटोकॉपी कैलकुलेटर</div>
+          <div class="fp-sub" id="fp4-sub">एक साथ कई कामों का कुल खर्च व प्रतियाँ गिनें</div>
+        </div>
+      </a>
+      <a href="centers.html" class="feature-pill-card">
+        <div class="fp-icon">📍</div>
+        <div>
+          <div class="fp-title" id="fp5-title">ई-मित्र केंद्र व QR पोस्टर</div>
+          <div class="fp-sub" id="fp5-sub">नज़दीकी केंद्र खोजें और QR पोस्टर बनाएं</div>
+        </div>
+      </a>
+      <a href="guide.html" class="feature-pill-card">
+        <div class="fp-icon">🛡️</div>
+        <div>
+          <div class="fp-title" id="fp6-title">ज़रूरी नियम व सावधानियाँ</div>
+          <div class="fp-sub" id="fp6-sub">आवेदन निरस्त होने से बचाने के 6 मुख्य नियम</div>
+        </div>
+      </a>
+    </section>
+  </main>
+  <footer class="app-footer">
+    <div class="footer-inner">
+      <span id="footer-text">कागज़ रेडी प्रो — आम नागरिकों और विद्यार्थियों की सहायता हेतु डिजिटल पहल</span>
+      <span id="footer-credit" class="footer-credit-badge">डिज़ाइन एवं निर्माण: SHIVRAJ</span>
+    </div>
+  </footer>
+
+  <script src="data.js"></script>
+  <script src="voice.js"></script>
+  <script>
+    let currentCategory = "all";
+
+    onSpeechStateChange = (speaking) => {
+      const btn = document.getElementById("hero-audio-btn");
+      const txt = document.getElementById("hero-audio-text");
+      if (btn) btn.classList.toggle("speaking", speaking);
+      if (txt) txt.textContent = speaking ? UI_TEXT[currentLang].audioStop : UI_TEXT[currentLang].heroAudioBtn;
+    };
+
+    document.addEventListener("DOMContentLoaded", () => {
+      applyLangUI();
+      filterServices();
+      if ("serviceWorker" in navigator) {
+        navigator.serviceWorker.register("sw.js").catch(() => {});
+      }
+    });
+
+    function changeLang(lang) {
+      stopVoice();
+      saveLanguagePref(lang);
+      applyLangUI();
+      filterServices();
+    }
+
+    function applyLangUI() {
+      applySharedHeaderFooter();
+      const t = UI_TEXT[currentLang];
+      document.getElementById("hero-title").textContent = t.heroTitle;
+      document.getElementById("hero-desc").textContent = t.heroDesc;
+      document.getElementById("hero-audio-text").textContent = isSpeaking ? t.audioStop : t.heroAudioBtn;
+      document.getElementById("hero-wizard-btn").textContent = t.heroWizardBtn;
+      document.getElementById("tools-section-heading").textContent =
+        currentLang === "hi" ? "स्मार्ट डिजिटल सुविधाएँ" : "Smart Digital Tools";
+      document.getElementById("fp1-title").textContent = t.fp1Title;
+      document.getElementById("fp1-sub").textContent = t.fp1Sub;
+      document.getElementById("fp2-title").textContent = t.fp2Title;
+      document.getElementById("fp2-sub").textContent = t.fp2Sub;
+      document.getElementById("fp3-title").textContent = t.fp3Title;
+      document.getElementById("fp3-sub").textContent = t.fp3Sub;
+      document.getElementById("fp4-title").textContent = t.fp4Title;
+      document.getElementById("fp4-sub").textContent = t.fp4Sub;
+      document.getElementById("fp5-title").textContent = t.fp5Title;
+      document.getElementById("fp5-sub").textContent = t.fp5Sub;
+      document.getElementById("fp6-title").textContent = t.fp6Title;
+      document.getElementById("fp6-sub").textContent = t.fp6Sub;
+      document.getElementById("search-input").placeholder = t.searchPlaceholder;
+      document.getElementById("popular-heading").textContent = t.popularHeading;
+      document.getElementById("chip-all").textContent = t.chipAll;
+      document.getElementById("chip-cert").textContent = t.chipCert;
+      document.getElementById("chip-card").textContent = t.chipCard;
+      document.getElementById("chip-scheme").textContent = t.chipScheme;
+    }
+
+    function toggleHeroAudio() {
+      if (isSpeaking) { stopVoice(); return; }
+      startVoiceQueue([{ text: UI_TEXT[currentLang].heroSpeech, docIndex: -1 }]);
+    }
+
+    function setCategory(cat) {
+      currentCategory = cat;
+      document.querySelectorAll(".chip").forEach((c) => c.classList.toggle("active", c.dataset.cat === cat));
+      filterServices();
+    }
+
+    function handleSearch() {
+      const q = document.getElementById("search-input").value.trim();
+      document.getElementById("clear-search").classList.toggle("hidden", q.length === 0);
+      filterServices();
+    }
+
+    function clearSearch() {
+      document.getElementById("search-input").value = "";
+      handleSearch();
+    }
+
+    function filterServices() {
+      const q = document.getElementById("search-input").value.trim().toLowerCase();
+      const filtered = SERVICES_DATA.filter((s) => {
+        const matchCat = currentCategory === "all" || s.category === currentCategory;
+        const matchQuery =
+          !q ||
+          s.hi.title.toLowerCase().includes(q) ||
+          s.en.title.toLowerCase().includes(q) ||
+          s.keywords.toLowerCase().includes(q);
+        return matchCat && matchQuery;
+      });
+      renderServices(filtered);
+    }
+
+    function speakCardService(event, sid) {
+      event.preventDefault();
+      event.stopPropagation();
+      const srv = SERVICES_DATA.find((s) => s.id === sid);
+      if (!srv) return;
+      const info = srv[currentLang];
+      const q = [{ text: info.speechIntro, docIndex: -1 }];
+      srv.docs.forEach((d) => q.push({ text: d[currentLang].speech, docIndex: -1 }));
+      startVoiceQueue(q);
+    }
+
+    function renderServices(list) {
+      const grid = document.getElementById("services-grid");
+      const pill = document.getElementById("service-count-pill");
+      const t = UI_TEXT[currentLang];
+
+      if (pill) pill.textContent = list.length;
+
+      if (list.length === 0) {
+        grid.innerHTML = `<p style="grid-column:1/-1;text-align:center;color:#64748b;padding:28px 0;">${t.noResult}</p>`;
+        return;
+      }
+
+      grid.innerHTML = list
+        .map((service) => {
+          const info = service[currentLang];
+          const pageHref = `checklist.html?service=${encodeURIComponent(service.id)}`;
+          return `
+            <article class="service-card-wrap">
+              <a href="${pageHref}" class="service-main-link">
+                <div class="s-top">
+                  <img class="service-thumb" src="${service.thumb}" alt="${info.title}" loading="lazy" />
+                  <span class="s-badge">${service.docs.length} ${t.docsCountLabel}</span>
+                </div>
+                <h3 class="s-title">${info.title}</h3>
+                <p class="s-sub">${info.desc}</p>
+              </a>
+              <div class="service-card-footer">
+                <a href="${pageHref}" class="open-page-cta">${t.openPageCta}</a>
+                <button type="button" class="card-speak-quick" onclick="speakCardService(event, '${service.id}')">${t.speakShort}</button>
+              </div>
+            </article>
+          `;
+        })
+        .join("");
+    }
+  </script>
+</body>
+</html>

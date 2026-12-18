@@ -1,0 +1,566 @@
+<!DOCTYPE html>
+<html lang="hi">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>दस्तावेज़ जाँच सूची — कागज़ रेडी (SHIVRAJ)</title>
+  <link rel="icon" type="image/png" href="images/logo.png" />
+  <link rel="manifest" href="manifest.json" />
+  <link rel="stylesheet" href="style.css" />
+</head>
+<body class="has-mobile-bar">
+  <header class="app-header">
+    <div class="header-top">
+      <a href="index.html" class="brand">
+        <img src="images/logo.png" alt="Kagaz Ready Logo" class="brand-logo-img" />
+        <div class="brand-text-wrap">
+          <h1><span id="brand-title-text">कागज़ रेडी</span> <span id="creator-chip" class="creator-chip">निर्माता: SHIVRAJ</span></h1>
+          <p id="app-subtitle">ई-मित्र जाने से पहले अपने सभी कागज़ जाँचें</p>
+        </div>
+      </a>
+      <div class="lang-switch" role="group" aria-label="Language Switcher">
+        <button type="button" id="btn-hi" class="lang-btn active" onclick="changeLang('hi')">हिंदी</button>
+        <button type="button" id="btn-en" class="lang-btn" onclick="changeLang('en')">English</button>
+      </div>
+    </div>
+    <div class="nav-strip-wrap">
+      <nav class="main-nav" aria-label="Main Navigation">
+        <a href="index.html" class="nav-link " id="nav-home">होम</a>
+        <a href="scanner.html" class="nav-link " id="nav-scanner">AI स्कैनर</a>
+        <a href="form-guide.html" class="nav-link " id="nav-form-guide">फॉर्म गाइड</a>
+        <a href="wizard.html" class="nav-link " id="nav-wizard">काम फाइंडर</a>
+        <a href="calculator.html" class="nav-link " id="nav-calc">फ़ीस कैलकुलेटर</a>
+        <a href="centers.html" class="nav-link " id="nav-centers">ई-मित्र व QR</a>
+        <a href="guide.html" class="nav-link " id="nav-guide">ज़रूरी नियम</a>
+      </nav>
+    </div>
+  </header>
+
+  <main class="page-container">
+    <div class="checklist-topbar">
+      <a href="index.html" id="back-btn" class="back-home-link">← सभी सेवाएँ (होम)</a>
+
+      <div class="topbar-right-controls">
+        <select id="service-switcher" class="service-switcher-select" onchange="switchServicePage(this.value)" aria-label="Switch Service"></select>
+        <button type="button" id="reset-btn" class="reset-btn" onclick="resetChecklist()">↻ रीसेट करें</button>
+      </div>
+    </div>
+
+    <section class="service-banner">
+      <div class="service-tag-row">
+        <span id="detail-category-badge" class="cat-badge">प्रमाण पत्र</span>
+        <span id="detail-fee" class="badge badge-fee">अनुमानित खर्च: ~₹50 - ₹100</span>
+        <span id="detail-time" class="badge badge-time">अनुमानित समय: ~7 - 15 दिन</span>
+      </div>
+
+      <h2 id="detail-title">सेवा का नाम</h2>
+      <p id="detail-desc" class="detail-desc">विवरण</p>
+
+      <div class="audio-box">
+        <div class="audio-controls-grid">
+          <button type="button" id="audio-btn" class="audio-btn" onclick="toggleAudioGuide()">
+            <span>🔊</span>
+            <span id="audio-btn-text">सुनिए (सभी दस्तावेज़ बोलकर बताएं)</span>
+          </button>
+
+          <div class="speed-toggle-group" role="group" aria-label="Voice Speed">
+            <button type="button" id="speed-normal" class="speed-btn active" onclick="changeSpeed(0.94)">सामान्य</button>
+            <button type="button" id="speed-slow" class="speed-btn" onclick="changeSpeed(0.76)">धीमी गति</button>
+          </div>
+
+          <button type="button" id="test-sound-btn" class="test-sound-btn" onclick="testSpeakerQuick()">
+            🔔 <span id="test-sound-text">आवाज़ जाँचें</span>
+          </button>
+        </div>
+
+        <div id="live-reader-box" class="live-reader-box hidden">
+          <div class="reader-pulse"></div>
+          <div id="live-reader-text" class="live-reader-text">बोल रहा है...</div>
+        </div>
+
+        <div class="voice-status-bar">
+          <span id="voice-engine-label">🔊 हिंदी वॉयस गाइड तैयार</span>
+          <span id="voice-volume-tip">यदि आवाज़ कम सुनाई दे तो मोबाइल का मीडिया वॉल्यूम बढ़ाएं।</span>
+        </div>
+      </div>
+    </section>
+
+    <div id="desktop-progress-card" class="desktop-progress-card">
+      <div class="progress-info">
+        <strong id="desk-progress-status">0 / 0 दस्तावेज़ तैयार</strong>
+        <span id="desk-progress-sub">सभी दस्तावेज़ों पर टिक करके जाँच करें</span>
+      </div>
+      <div class="progress-track">
+        <div id="desk-progress-fill" class="progress-fill"></div>
+      </div>
+    </div>
+
+    <div class="hint-row">
+      <p id="instruction-hint" class="instruction-hint">
+        👇 नीचे दिए गए सभी ज़रूरी दस्तावेज़ देखें और जो तैयार हैं उन पर टिक करें:
+      </p>
+      <span id="zoom-tip" class="zoom-tip">🔍 फोटो पर टैप करके बड़ा देखें</span>
+    </div>
+
+    <div id="docs-list" class="docs-list"></div>
+
+    <section class="pass-generator-card">
+      <h3 id="pass-title">🎫 अपना 'कागज़ रेडी पास' बनाएं व डाउनलोड करें</h3>
+      <p id="pass-sub">अपना नाम और गाँव/शहर लिखकर सत्यापन पर्ची बनाएं और गैलरी में सहेजें:</p>
+      <div class="pass-inputs-row">
+        <input type="text" id="pass-user-name" class="pass-input" placeholder="आपका पूरा नाम (जैसे: राजेश कुमार)" />
+        <input type="text" id="pass-user-city" class="pass-input" placeholder="गाँव / शहर (जैसे: अजमेर)" />
+        <button type="button" id="pass-download-btn" class="btn-download-pass" onclick="downloadReadyPassPNG()">📥 रेडी पास बनाएं व डाउनलोड करें</button>
+      </div>
+
+      <div id="pass-preview-wrap" class="pass-preview-wrap hidden">
+        <strong id="pass-generated-msg" style="color:#166534;font-size:15px;">✅ आपका पास तैयार है! नीचे दी गई फोटो को सेव या शेयर करें:</strong>
+        <img id="pass-preview-img" src="" alt="Kagaz Ready Verification Pass" />
+        <a id="pass-direct-link" href="#" download="Kagaz-Ready-Pass.png" class="btn-whatsapp" style="text-decoration:none;margin-top:8px;">
+          💾 गैलरी में सेव करें (Save PNG)
+        </a>
+      </div>
+    </section>
+
+    <div class="action-buttons">
+      <button type="button" id="whatsapp-btn" class="btn-whatsapp" onclick="shareOnWhatsApp()">
+        📲 <span id="whatsapp-btn-text">व्हाट्सएप पर सूची भेजें</span>
+      </button>
+      <button type="button" id="print-btn" class="btn-print" onclick="window.print()">
+        🖨️ <span id="print-btn-text">प्रिंट करें</span>
+      </button>
+    </div>
+  </main>
+
+  <div id="mobile-progress-wrap" class="mobile-progress-wrap">
+    <div class="progress-inner">
+      <div class="progress-info">
+        <strong id="mob-progress-status">0 / 0 दस्तावेज़ तैयार</strong>
+        <span id="mob-progress-sub">सभी दस्तावेज़ों पर टिक करें</span>
+      </div>
+      <div class="progress-track">
+        <div id="mob-progress-fill" class="progress-fill"></div>
+      </div>
+    </div>
+  </div>
+
+  <div id="photo-modal" class="modal hidden" onclick="closePhotoModal()">
+    <div class="modal-card" onclick="event.stopPropagation()">
+      <div class="modal-header">
+        <div>
+          <h3 id="modal-doc-title">Sample Document</h3>
+          <span id="modal-doc-tag" class="doc-tag tag-copy">1 फोटोकॉपी</span>
+        </div>
+        <button type="button" class="modal-close" onclick="closePhotoModal()" aria-label="Close">✕</button>
+      </div>
+
+      <div class="zoom-controls-row">
+        <button type="button" class="zoom-level-btn active" id="zoom-1x" onclick="setModalZoom(1)">100%</button>
+        <button type="button" class="zoom-level-btn" id="zoom-15x" onclick="setModalZoom(1.45)">150% Zoom</button>
+        <button type="button" class="zoom-level-btn" id="zoom-2x" onclick="setModalZoom(1.9)">200% Zoom</button>
+      </div>
+
+      <div class="modal-img-wrap">
+        <img id="modal-doc-img" src="" alt="Document Demo Sample" />
+      </div>
+
+      <div class="field-tips-box">
+        <h4 id="inspect-tips-heading">🔍 इस दस्तावेज़ पर ये बातें ज़रूर जाँचें:</h4>
+        <ul id="inspect-tips-list"></ul>
+      </div>
+
+      <button type="button" id="modal-speak-btn" class="modal-speak-btn" onclick="speakModalDoc()">
+        🔊 <span id="modal-speak-text">इस दस्तावेज़ के बारे में सुनें</span>
+      </button>
+    </div>
+  </div>
+  <footer class="app-footer">
+    <div class="footer-inner">
+      <span id="footer-text">कागज़ रेडी प्रो — आम नागरिकों और विद्यार्थियों की सहायता हेतु डिजिटल पहल</span>
+      <span id="footer-credit" class="footer-credit-badge">डिज़ाइन एवं निर्माण: SHIVRAJ</span>
+    </div>
+  </footer>
+
+  <script src="data.js"></script>
+  <script src="voice.js"></script>
+  <script src="qr.js"></script>
+  <script>
+    let currentService = SERVICES_DATA[0];
+    let checkedState = {};
+    let modalDocSpeech = "";
+
+    function saveTicks(serviceId, obj) {
+      try { localStorage.setItem("kagaz_ticks_" + serviceId, JSON.stringify(obj)); } catch (e) {}
+    }
+
+    function loadTicks(serviceId) {
+      try {
+        const raw = localStorage.getItem("kagaz_ticks_" + serviceId);
+        return raw ? JSON.parse(raw) : {};
+      } catch (e) { return {}; }
+    }
+
+    function clearTicks(serviceId) {
+      try { localStorage.removeItem("kagaz_ticks_" + serviceId); } catch (e) {}
+    }
+
+    onSpeechStateChange = (speaking, currentText) => {
+      const btn = document.getElementById("audio-btn");
+      const txt = document.getElementById("audio-btn-text");
+      const readerBox = document.getElementById("live-reader-box");
+      const readerText = document.getElementById("live-reader-text");
+
+      if (btn) btn.classList.toggle("speaking", speaking);
+      if (txt) txt.textContent = speaking ? UI_TEXT[currentLang].audioStop : UI_TEXT[currentLang].audioPlay;
+      if (readerBox) readerBox.classList.toggle("hidden", !speaking);
+      if (readerText && currentText) readerText.textContent = currentText;
+    };
+
+    onDocHighlightChange = (activeIdx) => {
+      document.querySelectorAll(".doc-card").forEach((card, idx) => {
+        const active = idx === activeIdx;
+        card.classList.toggle("speaking-card", active);
+        if (active) card.scrollIntoView({ behavior: "smooth", block: "nearest" });
+      });
+    };
+
+    document.addEventListener("DOMContentLoaded", () => {
+      const params = new URLSearchParams(window.location.search);
+      const idParam = params.get("service");
+      const found = SERVICES_DATA.find((s) => s.id === idParam);
+      if (found) currentService = found;
+
+      checkedState = loadTicks(currentService.id);
+      updateSpeedButtons();
+      applyLangUI();
+      populateServiceSwitcher();
+      renderChecklist();
+      setTimeout(() => {
+        const lbl = document.getElementById("voice-engine-label");
+        if (lbl) lbl.textContent = `🔊 ${UI_TEXT[currentLang].voiceReady}: ${getVoiceLabel()}`;
+      }, 400);
+    });
+
+    function changeLang(lang) {
+      stopVoice();
+      saveLanguagePref(lang);
+      applyLangUI();
+      populateServiceSwitcher();
+      renderChecklist();
+    }
+
+    function changeSpeed(rate) {
+      setSpeechSpeed(rate);
+      updateSpeedButtons();
+    }
+
+    function updateSpeedButtons() {
+      document.getElementById("speed-normal").classList.toggle("active", speechRate >= 0.9);
+      document.getElementById("speed-slow").classList.toggle("active", speechRate < 0.9);
+    }
+
+    function applyLangUI() {
+      applySharedHeaderFooter();
+      const t = UI_TEXT[currentLang];
+      document.getElementById("back-btn").textContent = t.backBtn;
+      document.getElementById("reset-btn").textContent = t.resetBtn;
+      document.getElementById("speed-normal").textContent = t.speedNormal;
+      document.getElementById("speed-slow").textContent = t.speedSlow;
+      document.getElementById("test-sound-text").textContent = t.testSound;
+      document.getElementById("instruction-hint").textContent = t.instructionHint;
+      document.getElementById("zoom-tip").textContent = t.zoomTip;
+      document.getElementById("pass-title").textContent = t.passTitle;
+      document.getElementById("pass-sub").textContent = t.passSub;
+      document.getElementById("pass-user-name").placeholder = t.passNamePh;
+      document.getElementById("pass-user-city").placeholder = t.passCityPh;
+      document.getElementById("pass-download-btn").textContent = t.passBtn;
+      document.getElementById("pass-generated-msg").textContent = t.passGeneratedMsg;
+      document.getElementById("whatsapp-btn-text").textContent = t.whatsappBtn;
+      document.getElementById("print-btn-text").textContent = t.printBtn;
+      document.getElementById("inspect-tips-heading").textContent = t.inspectTitle;
+      document.getElementById("modal-speak-text").textContent = t.modalSpeak;
+      document.getElementById("voice-volume-tip").textContent = t.voiceTip;
+      document.getElementById("audio-btn-text").textContent = isSpeaking ? t.audioStop : t.audioPlay;
+    }
+
+    function populateServiceSwitcher() {
+      const sel = document.getElementById("service-switcher");
+      sel.innerHTML = SERVICES_DATA.map(
+        (s) => `<option value="${s.id}" ${s.id === currentService.id ? "selected" : ""}>${s[currentLang].title}</option>`
+      ).join("");
+    }
+
+    function switchServicePage(newId) {
+      window.location.href = `checklist.html?service=${encodeURIComponent(newId)}`;
+    }
+
+    function resetChecklist() {
+      checkedState = {};
+      clearTicks(currentService.id);
+      renderChecklist();
+    }
+
+    function renderChecklist() {
+      const info = currentService[currentLang];
+      const t = UI_TEXT[currentLang];
+
+      document.title = `${info.title} — कागज़ रेडी (SHIVRAJ)`;
+      document.getElementById("detail-category-badge").textContent = t.catLabels[currentService.category] || currentService.category;
+      document.getElementById("detail-title").textContent = info.title;
+      document.getElementById("detail-desc").textContent = info.desc;
+      document.getElementById("detail-fee").textContent = info.fee;
+      document.getElementById("detail-time").textContent = info.time;
+
+      const listEl = document.getElementById("docs-list");
+      listEl.innerHTML = currentService.docs
+        .map((doc, idx) => {
+          const d = doc[currentLang];
+          const isChecked = !!checkedState[idx];
+          const tagClass =
+            doc.tagType === "original" ? "tag-original" : doc.tagType === "photo" ? "tag-photo" : "tag-copy";
+
+          return `
+            <div class="doc-card ${isChecked ? "checked" : ""}" onclick="toggleDoc(${idx})">
+              <div class="doc-photo-box" onclick="openPhotoModal(event, ${idx})" title="बड़ा देखें">
+                <img src="${doc.photoUrl}" alt="${d.name}" />
+                <span class="zoom-pill">🔍 ज़ूम</span>
+              </div>
+              <div class="doc-info">
+                <div class="doc-title-row">
+                  <div class="doc-title">${idx + 1}. ${d.name}</div>
+                  <button type="button" class="mini-speak-btn" onclick="speakSingleDoc(event, ${idx})">🔊 सुनें</button>
+                </div>
+                <div class="doc-note">${d.note}</div>
+                <span class="doc-tag ${tagClass}">${d.tag}</span>
+              </div>
+              <div class="doc-check">${isChecked ? "✓" : ""}</div>
+            </div>
+          `;
+        })
+        .join("");
+
+      updateProgress();
+    }
+
+    function toggleDoc(idx) {
+      checkedState[idx] = !checkedState[idx];
+      saveTicks(currentService.id, checkedState);
+      renderChecklist();
+    }
+
+    function updateProgress() {
+      const total = currentService.docs.length;
+      const done = Object.values(checkedState).filter(Boolean).length;
+      const percent = Math.round((done / total) * 100);
+      const t = UI_TEXT[currentLang];
+
+      const statusText =
+        done === total
+          ? t.allDoneTitle
+          : currentLang === "hi"
+          ? `${done} / ${total} दस्तावेज़ तैयार`
+          : `${done} / ${total} Documents Ready`;
+      const subText = done === total ? t.allDoneSub : t.readySub;
+
+      const mobWrap = document.getElementById("mobile-progress-wrap");
+      mobWrap.classList.toggle("all-ready", done === total);
+      document.getElementById("mob-progress-status").textContent = statusText;
+      document.getElementById("mob-progress-sub").textContent = subText;
+      document.getElementById("mob-progress-fill").style.width = `${percent}%`;
+
+      const deskWrap = document.getElementById("desktop-progress-card");
+      deskWrap.classList.toggle("all-ready", done === total);
+      document.getElementById("desk-progress-status").textContent = statusText;
+      document.getElementById("desk-progress-sub").textContent = subText;
+      document.getElementById("desk-progress-fill").style.width = `${percent}%`;
+    }
+
+    function openPhotoModal(event, idx) {
+      event.stopPropagation();
+      const doc = currentService.docs[idx];
+      const d = doc[currentLang];
+
+      const tagEl = document.getElementById("modal-doc-tag");
+      tagEl.textContent = d.tag;
+      tagEl.className =
+        "doc-tag " + (doc.tagType === "original" ? "tag-original" : doc.tagType === "photo" ? "tag-photo" : "tag-copy");
+
+      document.getElementById("modal-doc-title").textContent = d.name;
+      document.getElementById("modal-doc-img").src = doc.photoUrl;
+      setModalZoom(1);
+
+      const tips = (DOC_CHECK_TIPS[doc.photoUrl] && DOC_CHECK_TIPS[doc.photoUrl][currentLang]) || [d.note];
+      document.getElementById("inspect-tips-list").innerHTML = tips.map((tip) => `<li>${tip}</li>`).join("");
+
+      modalDocSpeech = `${d.speech} ${tips.join("। ")}`;
+      document.getElementById("photo-modal").classList.remove("hidden");
+    }
+
+    function setModalZoom(scale) {
+      const img = document.getElementById("modal-doc-img");
+      img.style.transform = `scale(${scale})`;
+      document.getElementById("zoom-1x").classList.toggle("active", scale === 1);
+      document.getElementById("zoom-15x").classList.toggle("active", scale > 1 && scale < 1.8);
+      document.getElementById("zoom-2x").classList.toggle("active", scale >= 1.8);
+    }
+
+    function closePhotoModal() {
+      document.getElementById("photo-modal").classList.add("hidden");
+    }
+
+    function speakModalDoc() {
+      if (!modalDocSpeech) return;
+      startVoiceQueue([{ text: modalDocSpeech, docIndex: -1 }]);
+    }
+
+    function speakSingleDoc(event, idx) {
+      event.stopPropagation();
+      const d = currentService.docs[idx][currentLang];
+      startVoiceQueue([{ text: d.speech || `${d.name}, ${d.tag}.`, docIndex: idx }]);
+    }
+
+    function toggleAudioGuide() {
+      if (isSpeaking) { stopVoice(); return; }
+      const info = currentService[currentLang];
+      const queue = [{ text: info.speechIntro, docIndex: -1 }];
+      currentService.docs.forEach((doc, idx) => {
+        queue.push({ text: doc[currentLang].speech, docIndex: idx });
+      });
+      startVoiceQueue(queue);
+    }
+
+    function shareOnWhatsApp() {
+      const info = currentService[currentLang];
+      const lines = currentService.docs.map((doc, idx) => {
+        const d = doc[currentLang];
+        return `${checkedState[idx] ? "✅" : "⬜"} ${d.name} (${d.tag})`;
+      });
+      const joinedLines = lines.join("\n");
+      const message =
+        currentLang === "hi"
+          ? `*📂 कागज़ रेडी — ${info.title}*\n${info.fee} | ${info.time}\n\n*ज़रूरी दस्तावेज़:*\n${joinedLines}\n\n_निर्माता: SHIVRAJ • ई-मित्र जाने से पहले अपने दस्तावेज़ जाँचें_`
+          : `*📂 Kagaz Ready — ${info.title}*\n${info.fee} | ${info.time}\n\n*Required Documents:*\n${joinedLines}\n\n_Created by SHIVRAJ • Verified via Kagaz Ready_`;
+      window.open(`https://wa.me/?text=${encodeURIComponent(message)}`, "_blank");
+    }
+
+    function downloadReadyPassPNG() {
+      const userName = (document.getElementById("pass-user-name").value || (currentLang === "hi" ? "आवेदक" : "Applicant")).trim();
+      const userCity = (document.getElementById("pass-user-city").value || (currentLang === "hi" ? "राजस्थान" : "Rajasthan")).trim();
+      const info = currentService[currentLang];
+      const total = currentService.docs.length;
+      const done = Object.values(checkedState).filter(Boolean).length;
+      const passId = "KR-" + Math.floor(100000 + Math.random() * 900000);
+      const today = new Date().toLocaleDateString("en-IN");
+      const baseOrigin = window.location.href.startsWith("http")
+        ? window.location.origin
+        : "https://dacumentchek.netlify.app";
+      const passQrUrl = `${baseOrigin}/checklist.html?service=${encodeURIComponent(currentService.id)}`;
+
+      const canvas = document.createElement("canvas");
+      canvas.width = 820;
+      canvas.height = 590 + total * 50;
+      const ctx = canvas.getContext("2d");
+
+      ctx.fillStyle = "#f8fafc";
+      ctx.fillRect(0, 0, canvas.width, canvas.height);
+
+      ctx.strokeStyle = "#1e3a8a";
+      ctx.lineWidth = 6;
+      ctx.strokeRect(18, 18, canvas.width - 36, canvas.height - 36);
+
+      ctx.fillStyle = "#1e3a8a";
+      ctx.fillRect(18, 18, canvas.width - 36, 114);
+      ctx.fillStyle = "#ffffff";
+      ctx.font = "bold 26px sans-serif";
+      ctx.fillText("KAGAZ READY — सत्यापन पास (VERIFICATION PASS)", 44, 66);
+      ctx.font = "17px sans-serif";
+      ctx.fillStyle = "#dbeafe";
+      ctx.fillText(`Pass ID: ${passId}   |   Date: ${today}   |   Created by SHIVRAJ`, 44, 102);
+
+      // Left Details + Real Scannable QR Code on Right
+      ctx.fillStyle = "#0f172a";
+      ctx.font = "bold 22px sans-serif";
+      ctx.fillText(info.title.slice(0, 34), 44, 172);
+
+      ctx.font = "17px sans-serif";
+      ctx.fillStyle = "#334155";
+      ctx.fillText(`आवेदक / Name: ${userName.slice(0, 26)}`, 44, 204);
+      ctx.fillText(`स्थान / City: ${userCity.slice(0, 26)}`, 44, 232);
+      ctx.fillText(`${info.fee}  |  ${info.time}`, 44, 260);
+
+      if (window.KagazQR) {
+        window.KagazQR.drawOnCanvas(ctx, 646, 144, 128, passQrUrl);
+      }
+
+      ctx.fillStyle = done === total ? "#dcfce7" : "#fef3c7";
+      ctx.fillRect(44, 286, 732, 44);
+      ctx.fillStyle = done === total ? "#166534" : "#92400e";
+      ctx.font = "bold 18px sans-serif";
+      ctx.fillText(
+        done === total
+          ? `STATUS: सभी ${total}/${total} दस्तावेज़ सत्यापित एवं तैयार (ALL READY)`
+          : `STATUS: ${done}/${total} दस्तावेज़ तैयार (DOCUMENTS TICKED)`,
+        62,
+        314
+      );
+
+      let y = 368;
+      currentService.docs.forEach((doc, idx) => {
+        const d = doc[currentLang];
+        const ok = !!checkedState[idx];
+        ctx.fillStyle = ok ? "#f0fdf4" : "#ffffff";
+        ctx.fillRect(44, y - 24, 732, 42);
+        ctx.strokeStyle = "#cbd5e1";
+        ctx.lineWidth = 1.5;
+        ctx.strokeRect(44, y - 24, 732, 42);
+
+        ctx.fillStyle = ok ? "#16a34a" : "#dc2626";
+        ctx.font = "bold 17px sans-serif";
+        ctx.fillText(ok ? "[तैयार ✓]" : "[बाकी]", 58, y);
+
+        ctx.fillStyle = "#0f172a";
+        ctx.font = "bold 17px sans-serif";
+        ctx.fillText(`${d.name} (${d.tag})`, 170, y);
+        y += 50;
+      });
+
+      ctx.fillStyle = "#0f172a";
+      ctx.fillRect(18, canvas.height - 64, canvas.width - 36, 46);
+      ctx.fillStyle = "#fbbf24";
+      ctx.font = "bold 16px sans-serif";
+      ctx.fillText("Kagaz Ready Pro • Designed & Developed by SHIVRAJ", 44, canvas.height - 35);
+
+      const dataUrl = canvas.toDataURL("image/png");
+      const fileName = `Kagaz-Ready-Pass-${currentService.id}.png`;
+
+      const prevWrap = document.getElementById("pass-preview-wrap");
+      const prevImg = document.getElementById("pass-preview-img");
+      const directLink = document.getElementById("pass-direct-link");
+      prevImg.src = dataUrl;
+      directLink.href = dataUrl;
+      directLink.download = fileName;
+      prevWrap.classList.remove("hidden");
+      prevWrap.scrollIntoView({ behavior: "smooth", block: "nearest" });
+
+      try {
+        const link = document.createElement("a");
+        link.download = fileName;
+        link.href = dataUrl;
+        document.body.appendChild(link);
+        link.click();
+        document.body.removeChild(link);
+      } catch (e) {}
+
+      startVoiceQueue([
+        {
+          text:
+            currentLang === "hi"
+              ? "आपका कागज़ रेडी पास बन गया है। आप इसे नीचे सेव कर सकते हैं।"
+              : "Your Kagaz Ready Pass is generated and ready to save.",
+          docIndex: -1
+        }
+      ]);
+    }
+  </script>
+</body>
+</html>

@@ -1,0 +1,240 @@
+<!DOCTYPE html>
+<html lang="hi">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>फॉर्म भरने की गाइड — कागज़ रेडी (SHIVRAJ)</title>
+  <link rel="icon" type="image/png" href="images/logo.png" />
+  <link rel="stylesheet" href="style.css" />
+</head>
+<body>
+  <header class="app-header">
+    <div class="header-top">
+      <a href="index.html" class="brand">
+        <img src="images/logo.png" alt="Kagaz Ready Logo" class="brand-logo-img" />
+        <div class="brand-text-wrap">
+          <h1><span id="brand-title-text">कागज़ रेडी</span> <span id="creator-chip" class="creator-chip">निर्माता: SHIVRAJ</span></h1>
+          <p id="app-subtitle">ई-मित्र जाने से पहले अपने सभी कागज़ जाँचें</p>
+        </div>
+      </a>
+      <div class="lang-switch" role="group" aria-label="Language Switcher">
+        <button type="button" id="btn-hi" class="lang-btn active" onclick="changeLang('hi')">हिंदी</button>
+        <button type="button" id="btn-en" class="lang-btn" onclick="changeLang('en')">English</button>
+      </div>
+    </div>
+    <div class="nav-strip-wrap">
+      <nav class="main-nav" aria-label="Main Navigation">
+        <a href="index.html" class="nav-link " id="nav-home">होम</a>
+        <a href="scanner.html" class="nav-link " id="nav-scanner">AI स्कैनर</a>
+        <a href="form-guide.html" class="nav-link active" id="nav-form-guide">फॉर्म गाइड</a>
+        <a href="wizard.html" class="nav-link " id="nav-wizard">काम फाइंडर</a>
+        <a href="calculator.html" class="nav-link " id="nav-calc">फ़ीस कैलकुलेटर</a>
+        <a href="centers.html" class="nav-link " id="nav-centers">ई-मित्र व QR</a>
+        <a href="guide.html" class="nav-link " id="nav-guide">ज़रूरी नियम</a>
+      </nav>
+    </div>
+  </header>
+
+  <main class="page-container">
+    <div class="checklist-topbar">
+      <a href="index.html" id="back-btn" class="back-home-link">← सभी सेवाएँ (होम)</a>
+
+      <div class="filter-chips" style="margin-bottom:0;">
+        <button type="button" class="chip active" id="ftab-income" onclick="switchFormTab('income')">4-पेज आय घोषणा फॉर्म</button>
+        <button type="button" class="chip" id="ftab-bonafide" onclick="switchFormTab('bonafide')">कॉलेज बोनाफाइड व रसीद</button>
+      </div>
+    </div>
+
+    <section class="hero-card">
+      <div class="hero-text">
+        <h2 id="fg-heading">✍️ इंटरैक्टिव फॉर्म भरने की गाइड (नंबर दबाकर सीखें)</h2>
+        <p id="fg-sub">फॉर्म पर बने लाल नंबरों पर क्लिक करें और शुद्ध हिंदी में बोलकर सुनें कि किस खाने में क्या जानकारी भरनी है।</p>
+      </div>
+      <div class="hero-cta-group">
+        <button type="button" id="fg-audio-btn" class="hero-audio-btn" onclick="speakAllPins()">
+          <span>🔊</span>
+          <span id="fg-audio-text">सभी बिंदु क्रम से सुनें</span>
+        </button>
+      </div>
+    </section>
+
+    <div class="form-guide-layout">
+      <div class="interactive-form-stage">
+        <div class="form-pin-wrapper" id="form-pin-wrapper"></div>
+      </div>
+
+      <div class="pin-detail-panel">
+        <span class="pin-step-pill" id="active-pin-pill">बिंदु #1</span>
+        <h3 id="active-pin-title" style="font-size:20px;margin-bottom:8px;"></h3>
+        <p id="active-pin-desc" style="font-size:15.5px;color:#334155;line-height:1.55;margin-bottom:14px;"></p>
+        <button type="button" class="audio-btn" onclick="speakCurrentPin()" style="margin-bottom:10px;">
+          🔊 <span id="pin-speak-label">इस बिंदु को बोलकर सुनें</span>
+        </button>
+
+        <div class="pin-nav-list" id="pin-nav-list"></div>
+      </div>
+    </div>
+  </main>
+  <footer class="app-footer">
+    <div class="footer-inner">
+      <span id="footer-text">कागज़ रेडी प्रो — आम नागरिकों और विद्यार्थियों की सहायता हेतु डिजिटल पहल</span>
+      <span id="footer-credit" class="footer-credit-badge">डिज़ाइन एवं निर्माण: SHIVRAJ</span>
+    </div>
+  </footer>
+
+  <script src="data.js"></script>
+  <script src="voice.js"></script>
+  <script>
+    const FORMS_DATA = {
+      income: {
+        img: "images/income-form-demo.png",
+        pins: [
+          { top: "25%", left: "34%" },
+          { top: "32%", left: "82%" },
+          { top: "40%", left: "38%" },
+          { top: "48%", left: "35%" },
+          { top: "66%", left: "32%" },
+          { top: "62%", left: "73%" }
+        ],
+        hi: [
+          { title: "1. आवेदक व मुखिया का पूरा नाम", desc: "यहाँ परिवार के मुखिया (पिता या माता) और आवेदक का पूरा नाम आधार कार्ड व जन आधार कार्ड के अनुसार साफ अक्षरों में भरें।" },
+          { title: "2. पासपोर्ट साइज़ रंगीन फोटो", desc: "इस बॉक्स में परिवार के मुखिया की ताज़ा पासपोर्ट साइज़ रंगीन फोटो चिपकाएं और फोटो के ऊपर आधे हिस्से में हस्ताक्षर करें।" },
+          { title: "3. परिवार की कुल वार्षिक आय", desc: "यहाँ परिवार के सभी कमाने वाले सदस्यों की कुल वार्षिक आय अंकों और शब्दों में स्पष्ट लिखें।" },
+          { title: "4. स्थायी निवास पता व ग्राम/शहर", desc: "अपना पूरा पता, ग्राम पंचायत या वार्ड नंबर, तहसील और जिला आधार कार्ड के अनुसार भरें।" },
+          { title: "5. दो उत्तरदायी गवाहों के हस्ताक्षर व मोहर", desc: "यहाँ दो राजपत्रित अधिकारियों (जैसे सरपंच, सरकारी विद्यालय के प्रधानाचार्य, पटवारी या डॉक्टर) के हस्ताक्षर, नाम व पद की मोहर लगवाएं।" },
+          { title: "6. नोटरी पब्लिक सत्यापन व मोहर", desc: "अंत में तहसील या न्यायालय परिसर में नोटरी पब्लिक से स्टाम्प टिकट लगवाकर प्रमाणित (Attest) करवाएं।" }
+        ],
+        en: [
+          { title: "1. Applicant & Head of Family Name", desc: "Write the full name of the head of family and applicant exactly as printed on Aadhaar and Jan Aadhaar." },
+          { title: "2. Passport Size Color Photograph", desc: "Paste a recent color passport photo of the head of household here and sign across the bottom edge." },
+          { title: "3. Total Annual Family Income", desc: "Enter the combined annual income of all earning family members in both figures and words." },
+          { title: "4. Complete Residential Address", desc: "Fill in your full village/ward, tehsil, and district address matching your Aadhaar card." },
+          { title: "5. Two Responsible Witnesses' Sign & Seal", desc: "Obtain signatures and official designation stamps from two responsible authorities (Sarpanch, Principal, Patwari, or Gazetted Officer)." },
+          { title: "6. Notary Public Stamp & Attestation", desc: "Finally, get the declaration attested with a Notary Public stamp and seal before submitting at e-Mitra." }
+        ]
+      },
+      bonafide: {
+        img: "images/bonafide-fee-demo.png",
+        pins: [
+          { top: "26%", left: "34%" },
+          { top: "34%", left: "36%" },
+          { top: "42%", left: "38%" },
+          { top: "56%", left: "40%" },
+          { top: "74%", left: "73%" }
+        ],
+        hi: [
+          { title: "1. विद्यार्थी का पूरा नाम", desc: "छात्रवृत्ति आवेदन हेतु रसीद व बोनाफाइड पर विद्यार्थी का नाम 10वीं की अंकतालिका के अनुसार होना चाहिए।" },
+          { title: "2. कक्षा व पाठ्यक्रम का नाम", desc: "आप जिस कक्षा या डिग्री (जैसे बी.सी.ए. प्रथम वर्ष नियमित) में अध्ययनरत हैं, उसका स्पष्ट उल्लेख होना आवश्यक है।" },
+          { title: "3. रसीद संख्या व प्रवेश दिनांक", desc: "कॉलेज फीस रसीद पर रसीद क्रमांक और शुल्क जमा करने की तारीख स्पष्ट छपी होनी चाहिए।" },
+          { title: "4. जमा की गई कुल फीस राशि", desc: "शासकीय/निजी महाविद्यालय में जमा की गई कुल शिक्षण शुल्क राशि स्पष्ट अंकित होनी चाहिए।" },
+          { title: "5. प्राचार्य के हस्ताक्षर व कॉलेज मोहर", desc: "बिना प्राचार्य के मूल हस्ताक्षर और संस्था की मोहर के बोनाफाइड प्रमाण पत्र मान्य नहीं होता।" }
+        ],
+        en: [
+          { title: "1. Student's Full Name", desc: "Student's name on the receipt and bonafide must match their 10th marksheet." },
+          { title: "2. Course & Year Details", desc: "Your current enrolled course and academic year must be clearly mentioned." },
+          { title: "3. Receipt Number & Admission Date", desc: "Official receipt number and fee payment date must be clearly printed." },
+          { title: "4. Total Admission Fees Paid", desc: "Total tuition/admission fee amount paid to the institution must be visible." },
+          { title: "5. Principal Signature & College Seal", desc: "Original Principal signature and official college stamp are mandatory for scholarship approval." }
+        ]
+      }
+    };
+
+    let activeFormKey = "income";
+    let currentPinIdx = 0;
+
+    onSpeechStateChange = (speaking) => {
+      const btn = document.getElementById("fg-audio-btn");
+      const txt = document.getElementById("fg-audio-text");
+      if (btn) btn.classList.toggle("speaking", speaking);
+      if (txt)
+        txt.textContent = speaking
+          ? UI_TEXT[currentLang].audioStop
+          : currentLang === "hi"
+          ? "सभी बिंदु क्रम से सुनें"
+          : "Listen All Steps";
+    };
+
+    document.addEventListener("DOMContentLoaded", renderFormGuide);
+
+    function changeLang(lang) {
+      stopVoice();
+      saveLanguagePref(lang);
+      renderFormGuide();
+    }
+
+    function switchFormTab(key) {
+      stopVoice();
+      activeFormKey = key;
+      currentPinIdx = 0;
+      renderFormGuide();
+    }
+
+    function selectPin(idx) {
+      currentPinIdx = idx;
+      renderFormGuide();
+      speakCurrentPin();
+    }
+
+    function renderFormGuide() {
+      applySharedHeaderFooter();
+      const t = UI_TEXT[currentLang];
+      const fObj = FORMS_DATA[activeFormKey];
+      const pins = fObj[currentLang];
+
+      document.getElementById("back-btn").textContent = t.backBtn;
+      document.getElementById("ftab-income").classList.toggle("active", activeFormKey === "income");
+      document.getElementById("ftab-bonafide").classList.toggle("active", activeFormKey === "bonafide");
+      document.getElementById("ftab-income").textContent =
+        currentLang === "hi" ? "4-पेज आय घोषणा फॉर्म" : "4-Page Income Form";
+      document.getElementById("ftab-bonafide").textContent =
+        currentLang === "hi" ? "कॉलेज बोनाफाइड व रसीद" : "College Bonafide & Receipt";
+
+      document.getElementById("fg-heading").textContent =
+        currentLang === "hi"
+          ? "✍️ इंटरैक्टिव फॉर्म भरने की गाइड (नंबर दबाकर सीखें)"
+          : "✍️ Interactive Form-Filling Guide (Tap Pins to Learn)";
+      document.getElementById("fg-sub").textContent =
+        currentLang === "hi"
+          ? "फॉर्म पर बने लाल नंबरों पर क्लिक करें और शुद्ध हिंदी में बोलकर सुनें कि किस खाने में क्या जानकारी भरनी है।"
+          : "Tap any red numbered pin on the form to inspect and hear exact instructions for filling that section.";
+      document.getElementById("pin-speak-label").textContent =
+        currentLang === "hi" ? "इस बिंदु को बोलकर सुनें" : "Listen to This Step";
+
+      const pinButtonsHtml = fObj.pins
+        .map(
+          (pos, idx) =>
+            `<button type="button" class="form-hotspot-pin ${idx === currentPinIdx ? "active" : ""}" style="top:${pos.top};left:${pos.left};" onclick="selectPin(${idx})">${idx + 1}</button>`
+        )
+        .join("");
+
+      document.getElementById("form-pin-wrapper").innerHTML = `<img src="${fObj.img}" alt="Form Guide" />${pinButtonsHtml}`;
+
+      const active = pins[currentPinIdx];
+      document.getElementById("active-pin-pill").textContent =
+        currentLang === "hi" ? `बिंदु #${currentPinIdx + 1} / ${pins.length}` : `Step #${currentPinIdx + 1} of ${pins.length}`;
+      document.getElementById("active-pin-title").textContent = active.title;
+      document.getElementById("active-pin-desc").textContent = active.desc;
+
+      document.getElementById("pin-nav-list").innerHTML = pins
+        .map(
+          (p, i) => `
+          <button type="button" class="pin-list-item ${i === currentPinIdx ? "active" : ""}" onclick="selectPin(${i})">
+            <span>${p.title}</span>
+          </button>`
+        )
+        .join("");
+    }
+
+    function speakCurrentPin() {
+      const p = FORMS_DATA[activeFormKey][currentLang][currentPinIdx];
+      startVoiceQueue([{ text: `${p.title}। ${p.desc}`, docIndex: -1 }]);
+    }
+
+    function speakAllPins() {
+      if (isSpeaking) { stopVoice(); return; }
+      const queue = FORMS_DATA[activeFormKey][currentLang].map((p) => ({ text: `${p.title}। ${p.desc}`, docIndex: -1 }));
+      startVoiceQueue(queue);
+    }
+  </script>
+</body>
+</html>
